@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Presentation"
+  short_description: "Build clear, evidence-based browser presentations"
+  default_prompt: "Use $web-presentation to create a browser presentation from this project, with speaker notes and a rehearsal time budget."
