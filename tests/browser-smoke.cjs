@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const fs = require('node:fs');
+const os = require('node:os');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 (async () => {
@@ -15,13 +16,28 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     await page.goto(url);
     const active = () => page.locator('[data-slide]:visible').getAttribute('id');
     assert.equal(await active(), 'intro');
+    const opening = page.locator('#opening');
+    const video = page.locator('[data-cover-video]');
+    assert.ok(await opening.isVisible());
+    assert.equal(await video.getAttribute('src'), null);
+    assert.equal(await page.locator('#reel span:last-child').textContent(), '한 장에 한 가지 생각.');
+    await page.keyboard.press('Escape');
+    assert.equal(await active(), 'intro');
+    assert.ok(!await opening.isVisible());
+    await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+    await page.locator('#cover-toggle').click();
+    assert.ok(await video.evaluate(el => el.paused));
+    await page.locator('#cover-toggle').click();
+    await page.locator('#intro-title').focus();
     await page.keyboard.press('ArrowLeft');
     assert.equal(await active(), 'intro');
     await page.keyboard.press('ArrowRight');
     assert.equal(await active(), 'problem');
+    assert.ok(await video.evaluate(el => el.paused));
     await page.goBack();
     await page.waitForFunction(() => !document.querySelector('#intro').hidden);
     assert.equal(await active(), 'intro');
+    assert.ok(!await opening.isVisible());
     await page.locator('#notes-toggle').click();
     assert.equal(await page.locator('#notes').evaluate(el => el.open), true);
     await page.keyboard.press('ArrowRight');
@@ -47,6 +63,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.keyboard.press('Home');
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    assert.ok(await video.evaluate(el => el.paused));
     // Native form behavior, selection, and drag gestures must survive background navigation.
     await page.locator('#intro').evaluate(el => {
       const input = document.createElement('input'); input.id = 'test-input'; el.append(input);
@@ -83,13 +100,52 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     // Reload after print emulation to obtain a fresh screen-rendered preview.
     await page.goto(`${url}#intro`);
     await page.reload();
+    assert.ok(!await opening.isVisible());
+    assert.equal(await video.getAttribute('src'), null);
+    assert.ok(await page.locator('[data-cover-poster]').evaluate(el => el.naturalWidth > 0));
     fs.mkdirSync(path.join(__dirname, '../docs'), { recursive: true });
     if (process.env.UPDATE_PREVIEW === '1') await page.screenshot({ path: path.join(__dirname, '../docs/preview.png') });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.reload();
+    assert.ok(await opening.isVisible());
+    await opening.waitFor({ state: 'hidden', timeout: 4500 });
+    await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+    assert.equal(await active(), 'intro');
+    await page.goto(url + '#story');
+    await page.reload();
+    assert.ok(!await opening.isVisible());
+    assert.equal(await video.getAttribute('src'), null);
+    const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'presentation-'));
+    try {
+      fs.cpSync(path.join(__dirname, '../skills/web-presentation/assets/starter'), temp, { recursive: true });
+      const index = path.join(temp, 'index.html');
+      fs.unlinkSync(path.join(temp, 'media/cover.mp4'));
+      await page.goto(pathToFileURL(index).href);
+      await page.keyboard.press('Space');
+      await page.waitForFunction(() => document.querySelector('video').error !== null);
+      assert.equal(await active(), 'intro');
+      assert.ok(!await page.locator('#cover-toggle').isVisible());
+      assert.ok(await page.locator('[data-cover-poster]').isVisible());
+      const still = fs.readFileSync(index, 'utf8').replace(/<video .*?<\/video>/, '');
+      fs.writeFileSync(index, still);
+      await page.reload();
+      await page.locator('#opening button').click();
+      assert.equal(await active(), 'intro');
+      assert.ok(await page.locator('[data-cover-poster].drift').isVisible());
+      await page.locator('#cover-toggle').click();
+      assert.equal(await page.locator('.drift').evaluate(el => el.style.animationPlayState), 'paused');
+      fs.writeFileSync(index, still.replace('data-topics=', 'data-static data-topics='));
+      await page.reload();
+      assert.ok(!await opening.isVisible());
+      assert.equal(await page.locator('.drift').count(), 0);
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
     const noJS = await browser.newPage({ javaScriptEnabled: false });
     await noJS.goto(url);
     assert.equal(await noJS.locator('[data-slide]:visible').count(), 6);
     assert.deepEqual(errors, []);
-    console.log('Browser checks passed: navigation, history, notes, native controls, timer, reduced motion, pointer, 3 viewports, print, no-JS.');
+    console.log('Browser checks passed. Spinner, video, missing film, poster motion, static cover, navigation, history, notes, controls, timer, reduced motion, pointer, 3 viewports, print, no-JS.');
   } finally {
     await browser.close();
   }

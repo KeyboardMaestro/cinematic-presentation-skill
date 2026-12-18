@@ -6,6 +6,7 @@
   const progress = document.querySelector('#progress');
   const notes = document.querySelector('#notes');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const opening = window.createOpening?.(slides[0], motion) || { update() {} };
   const interactive = 'a,button,input,textarea,select,label,summary,details,iframe,video,audio,[contenteditable]:not([contenteditable="false"]),[role="button"],[data-no-advance]';
   let active = 0;
   let effects = [];
@@ -26,7 +27,7 @@
     const index = slides.findIndex(slide => slide.id === id);
     return index < 0 ? 0 : index;
   }
-  function show(index, { updateHash = true, focus = true } = {}) {
+  function show(index, { updateHash = true, focus = true, initial = false } = {}) {
     cancelEffects();
     active = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((slide, i) => {
@@ -41,7 +42,8 @@
     document.querySelector('#notes-content').textContent = slide.querySelector('[data-notes]').textContent.trim();
     if (updateHash && location.hash !== `#${slide.id}`) history.pushState(null, '', `#${slide.id}`);
     if (focus) slide.querySelector('h1,h2').focus({ preventScroll: true });
-    if (!motion.matches && !document.hidden && !printing) {
+    opening.update(active === 0 && !printing, initial);
+    if (!motion.matches && !document.hidden && !printing && !document.querySelector('#opening')?.open) {
       const heading = slide.querySelector('h1,h2');
       if (heading.animate) effects.push(heading.animate([
         { opacity: 0, transform: 'translateY(18px)' },
@@ -110,18 +112,23 @@
   });
   document.addEventListener('pointercancel', () => { pointer = null; });
   window.addEventListener('hashchange', () => show(indexFromHash(), { updateHash: false }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelEffects(); });
-  motion.addEventListener('change', cancelEffects);
+  function syncMotion() {
+    cancelEffects();
+    opening.update(active === 0 && !printing);
+  }
+  document.addEventListener('visibilitychange', syncMotion);
+  motion.addEventListener('change', syncMotion);
   window.addEventListener('beforeprint', () => {
     printing = true;
-    cancelEffects();
+    syncMotion();
     slides.forEach(slide => { slide.inert = false; });
   });
   window.addEventListener('afterprint', () => { printing = false; show(active, { updateHash: false, focus: false }); });
-  window.addEventListener('pagehide', () => { cancelEffects(); clearInterval(timerInterval); });
+  window.addEventListener('pagehide', () => { opening.update(false); cancelEffects(); clearInterval(timerInterval); });
   window.addEventListener('pageshow', event => {
+    if (event.persisted) syncMotion();
     if (event.persisted && timerStarted !== null) timerInterval = setInterval(renderTimer, 250);
   });
   document.body.classList.add('enhanced');
-  show(indexFromHash(), { updateHash: false, focus: false });
+  show(indexFromHash(), { updateHash: false, focus: false, initial: true });
 })();

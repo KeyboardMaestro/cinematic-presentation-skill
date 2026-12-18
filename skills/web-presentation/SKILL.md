@@ -1,6 +1,8 @@
 ---
 name: web-presentation
-description: Create or refine browser-based project presentations with a timed narrative, projector-readable layouts, speaker notes, and cancellable motion. Use for graduation projects, capstones, technical demos, and project pitches delivered as HTML slides. Preserve a requested PPTX or other output format instead of converting it to HTML.
+description: Create or refine HTML project presentations with a topic spinner, an illustrated video cover, timed narrative and speaker notes. Use for capstone talks, technical demos and project pitches delivered in a browser. Respect requests for other formats.
+metadata:
+  version: "1.1.0"
 ---
 
 # Web Presentation
@@ -10,6 +12,8 @@ Turn a project's actual evidence into a presentation a person can deliver. Use t
 ## Establish the brief and evidence
 
 Infer the audience, language, time limit, output format, and visual identity from the request and available files. Ask only for missing information that materially affects the result. If duration is unspecified, use a clearly stated three-minute planning assumption. Slide count follows the argument and time budget.
+
+Accept free text, a structured brief or repository files. Identify the one takeaway, evidence paths, desired opening keywords, visual subject, style and exclusions. Derive missing creative choices from the topic. Never invent missing measurements.
 
 Inspect the implementation and artifacts before writing technical or performance claims. Source code and recorded measurements outweigh stale README history. Separate implemented behavior, illustrative data, observed results, and future work. Keep source links and methodological limits near the evidence or in linked notes.
 
@@ -34,6 +38,8 @@ python3 <skill-directory>/scripts/scaffold.py <new-output-directory>
 The command refuses an existing destination. It copies a dependency-free HTML/CSS/JS example; replace its explicitly fictional content with the user's project. Preview with `python3 -m http.server 8000 --directory <output-directory>`. Edit existing decks in place instead of scaffolding over them.
 
 Read [design.md](references/design.md) before composition and [runtime.md](references/runtime.md) before navigation, animation, video, canvas, or embedded demos.
+
+For a new deck or a requested opening redesign, follow [opening.md](references/opening.md). Replace the example topics and artwork. Generate a topic-specific image with the host's image tool or author a local SVG, then run `scripts/build_cover.py` to integrate the poster and film. Include the 2.4-second opening in the first slide's allocation. Respect static/no-media requests. Do not replace an existing opening during unrelated edits.
 
 Prefer light, high-contrast surfaces for an unspecified projector setting. Honor an established dark or branded direction. Choose one expressive device that supports the story, such as a typographic opening or synchronized diagram reveal. Preserve chart scales, geographic projections, source data, and semantic colors.
 

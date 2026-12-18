@@ -18,7 +18,7 @@ class DeckParser(HTMLParser):
         attrs = dict(attrs)
         if attrs.get("id"):
             self.ids.append(attrs["id"])
-        for key in ("src", "href", "poster"):
+        for key in ("src", "href", "poster", "data-src"):
             if attrs.get(key):
                 self.links.append(attrs[key])
         if tag == "section" and "data-slide" in attrs:

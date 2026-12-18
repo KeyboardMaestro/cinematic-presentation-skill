@@ -6,16 +6,29 @@
   <meta name="color-scheme" content="light dark">
   <title>Web Presentation · 시작 예제</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="opening.css">
+  <script src="opening.js" defer></script>
   <script src="deck.js" defer></script>
 </head>
 <body>
+  <dialog id="opening" aria-label="발표 주제 소개">
+    <div class="reel-window" aria-hidden="true"><div id="reel"></div></div>
+    <button type="button" autofocus>건너뛰기 <kbd>Esc</kbd></button>
+  </dialog>
   <header class="masthead"><a href="#intro" aria-label="첫 장으로">PRESENTATION<span> / </span>LAB</a><span>시작 예제 · 실제 연구 결과 아님</span></header>
   <main id="deck" aria-label="발표자료">
-    <section id="intro" data-slide data-seconds="15" aria-labelledby="intro-title">
+    <section id="intro" data-slide data-seconds="15" aria-labelledby="intro-title"
+             data-topics="관찰|질문|근거|이야기|발표">
+      <div class="cover-art" aria-hidden="true">
+      <!-- cover-media:start -->
+      <img data-cover-poster src="media/cover.jpg" alt="">
+      <video data-cover-video data-src="media/cover.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <!-- cover-media:end -->
+      </div>
       <p class="eyebrow">01 / A CLEAR IDEA</p>
       <h1 id="intro-title" tabindex="-1">한 장에<br>한 가지 <em>생각.</em></h1>
       <p class="lede">프로젝트의 복잡함을,<br>청중이 따라올 수 있는 이야기로.</p>
-      <div class="slide-foot">웹 발표자료 제작 예제 <span>기획 → 근거 → 무대</span></div>
+      <div class="slide-foot">웹 발표자료 제작 예제 <button type="button" id="cover-toggle" hidden>영상 일시정지</button></div>
       <div data-notes hidden>이 자료는 스킬의 시작 예제입니다. 실제 졸업프로젝트의 성과를 주장하지 않습니다. 첫 장에서는 프로젝트가 해결하려는 문제와 청중이 기억할 한 가지를 말하세요.</div>
     </section>
     <section id="problem" data-slide data-seconds="30" aria-labelledby="problem-title">

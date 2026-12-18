@@ -1,4 +1,4 @@
-# Presentation Skill
+# Presentation Skill v1.1.0
 
 [한국어](README.md)
 
@@ -10,7 +10,15 @@ The output is HTML/CSS/JavaScript, not editable PPTX. No particular model, paid 
 
 ![Starter presentation](docs/preview.png)
 
+[Watch the full opening · 10.4 s MP4](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.0/opening-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
+
+The 2.4-second opening cycles through the topic keywords and lands on the slide title. An [eight-second silent film](skills/web-presentation/assets/starter/media/cover.mp4) made from an original illustration then loops behind the cover. The opening is included in the first slide's time allocation.
+
+[Install](#install) · [Brief template and example](#use) · [Make a cover film](#make-a-cover-film)
+
 ## Install
+
+**[Download the skill only · v1.1.0 ZIP](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.0/web-presentation-v1.1.0.zip)** and extract it. Copy the resulting `web-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
 
 ### Ask Codex to install it
 
@@ -24,7 +32,18 @@ Install this skill.
 
 Use `$web-presentation` in your next message after installation. If it does not appear, restart Codex. [Official installation guide](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
 
-### Download a ZIP
+### Install in Claude Code
+
+[Download the repository](https://github.com/KeyboardMaestro/presentation-skill/archive/refs/heads/main.zip), extract it, and run these commands from the extracted directory. Preserve any edits to an older installation before updating.
+
+```sh
+mkdir -p ~/.claude/skills
+cp -R skills/web-presentation ~/.claude/skills/
+```
+
+Open the project and invoke `/web-presentation`. For a project-only installation, copy the skill directory to that project's `.claude/skills/`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+
+### Download a ZIP for Codex
 
 **[Download ZIP](https://github.com/KeyboardMaestro/presentation-skill/archive/refs/heads/main.zip)**, extract it, and copy the entire `skills/web-presentation` directory into your personal skill directory.
 
@@ -45,7 +64,45 @@ If your installer or existing environment uses another location, such as `~/.cod
 
 ## Use
 
-Open the project you want to present in Codex, then ask:
+Open the project and share **the topic, audience, time limit, takeaway and supporting files**. Plain text or Markdown works. You can also attach a brief, interview notes, measurements or screenshots. Say which claim each file supports and what was never measured.
+
+### Copyable brief
+
+Use `$web-presentation` in Codex or `/web-presentation` in Claude Code. Fill the brackets and omit unknown fields.
+
+```text
+$web-presentation
+Topic — [name and the problem in one sentence]
+Audience and goal — [who is listening and what they should understand or decide]
+Format — [duration, Q&A included or separate, language, aspect ratio]
+Takeaway — [one sentence]
+Evidence — [path or attachment, supported claim and limits]
+Include or exclude — [implemented features, plans, private details]
+Opening — [3–6 short keywords in order] → [short title]
+Cover — [scene, focal subject, palette, reference art or motion preference]
+Deliverables — [output folder, HTML deck, script, time plan]
+```
+
+### Worked example
+
+Replace the fictional paths with files from your own project.
+
+```text
+/web-presentation
+Introduce a library seat finder to faculty and students in three minutes.
+Use English and 16:9 slides. Q&A is separate.
+Explain how the map updates when a seat becomes available.
+Check src/seats/ for the update logic and use docs/demo.png for the real UI.
+The tests use fixtures. Do not claim a reduction in search time.
+Cycle through Campus, Library, Empty seat, Live map. End on “Where can I sit?”
+Illustrate a sunlit empty chair on the right of a reading room at dusk.
+Use navy and warm amber, leaving space for the title on the left.
+Save slides, evidence notes, a time plan and a script in presentation/.
+```
+
+### Short prompt
+
+When project documentation already covers the details, start with a short request.
 
 ```text
 $web-presentation
@@ -55,6 +112,22 @@ implemented features and recorded results as evidence.
 ```
 
 The deliverables are browser slides, editable source files, a content plan, and a speaker script. Use the browser's print dialog to save a PDF.
+
+## Make a cover film
+
+At authoring time the agent generates a topic image with an available built-in image tool. Without one, a host such as Claude Code can [draw a custom SVG](https://support.claude.com/en/articles/9002504-can-claude-produce-images). Supply your own image path if preferred. Playback uses local files.
+
+To replace the artwork manually, create `output/my-talk` with the scaffold command below, then run this command from the repository root.
+
+```sh
+python3 skills/web-presentation/scripts/build_cover.py output/my-talk artwork.png
+```
+
+- Use a landscape PNG, JPEG, WebP or self-contained SVG. The default layout expects quiet space on the left and a focal subject on the right.
+- FFmpeg with libx264 renders a slow camera move over one still into an eight-second silent MP4 and saves a static poster. The helper updates the cover HTML. Without FFmpeg, the browser animates the poster and no MP4 is produced.
+- To encode MP4, install FFmpeg or run `python3 -m pip install imageio-ffmpeg` in a virtual environment. For SVG encoding also install `resvg-py` or export PNG. Pass `--poster-only` for browser motion with no extra packages.
+- Edit the first slide's `data-topics="Campus|Library|Empty seat|Live map"`. The final phrase comes from its `h1`. Empty the attribute to skip the opening.
+- Add `data-static` to the first slide's `<section>` to skip both the spinner and the cover motion.
 
 ## Run the starter without AI
 
@@ -69,7 +142,9 @@ Open [the local presentation](http://localhost:8000). Replace example content in
 
 The six-slide example includes light/dark themes, manual navigation, notes, a timer, reduced-motion support, printing, and a readable no-JavaScript fallback. Its 170-second allocation is a plan, not a rehearsal measurement. Notes appear on the audience's screen.
 
-Use arrows/PageUp/PageDown/Space to navigate, Home/End for boundaries, N for notes, T to start/pause the timer, R to reset, and F for supported fullscreen. Background clicks advance except for controls, selections, and drags. The timer never advances slides. Browser printing exposes all slides. Guidelines for optional video, canvas, and iframe demos are provided; those features are not implemented in the starter.
+Click, press Esc, Space or a horizontal arrow to skip the opening and stay on the cover. Use the cover control to pause or resume motion. A direct link to another slide bypasses the opening. Reduced motion and printing show the poster.
+
+Use arrows/PageUp/PageDown/Space to navigate, Home/End for boundaries, N for notes, T to start/pause the timer, R to reset, and F for supported fullscreen. Background clicks advance except for controls, selections and drags. The timer never advances slides. Browser printing exposes all slides.
 
 ## Validate
 

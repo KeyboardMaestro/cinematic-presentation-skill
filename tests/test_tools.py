@@ -1,19 +1,59 @@
 """Behavioral checks for the distributable Python helpers."""
 import importlib.util
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "web-presentation"
 spec = importlib.util.spec_from_file_location("audit_deck", SKILL / "scripts" / "audit_deck.py")
 audit_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit_module)
+cover_spec = importlib.util.spec_from_file_location("build_cover", SKILL / "scripts" / "build_cover.py")
+cover = importlib.util.module_from_spec(cover_spec)
+cover_spec.loader.exec_module(cover)
 
 
 class ToolTests(unittest.TestCase):
+    def test_cover_without_encoder_replaces_only_generated_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            deck = Path(directory) / "my talk"
+            shutil.copytree(SKILL / "assets" / "starter", deck)
+            media = deck / "media"
+            source = media / "artwork.svg"
+            source.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"/>')
+            with patch.object(cover, "encoder", return_value=None):
+                cover.build(deck, source)
+            self.assertEqual((media / "cover.svg").read_bytes(), source.read_bytes())
+            self.assertFalse((media / "cover.mp4").exists())
+            self.assertFalse((media / "cover.jpg").exists())
+            self.assertNotIn("data-cover-video", (deck / "index.html").read_text(encoding="utf-8"))
+            self.assertEqual(audit_module.audit(deck / "index.html")["errors"], [])
+
+    def test_cover_rejects_unmarked_html_and_preserves_deck_on_render_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            deck = Path(directory) / "deck"
+            shutil.copytree(SKILL / "assets" / "starter", deck)
+            index = deck / "index.html"
+            film = deck / "media" / "cover.mp4"
+            source = deck / "media" / "cover.jpg"
+            original = (index.read_bytes(), film.read_bytes(), source.read_bytes())
+            with patch.object(cover, "encoder", return_value="ffmpeg"), \
+                    patch.object(cover, "render", side_effect=ValueError("failed")):
+                with self.assertRaisesRegex(ValueError, "failed"):
+                    cover.build(deck, source)
+            self.assertEqual((index.read_bytes(), film.read_bytes(), source.read_bytes()), original)
+            film.unlink()
+            self.assertTrue(any("cover.mp4" in error for error in audit_module.audit(index)["errors"]))
+            index.write_text("<main>Keep</main>")
+            with self.assertRaisesRegex(ValueError, "cover-media"):
+                cover.build(deck, source, poster_only=True)
+            self.assertEqual(index.read_text(), "<main>Keep</main>")
+
     def test_starter_has_six_slides_and_170_planned_seconds(self):
         result = audit_module.audit(SKILL / "assets" / "starter" / "index.html")
         self.assertEqual(result, {"slides": 6, "planned_seconds": 170.0, "errors": []})
