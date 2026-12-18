@@ -21,7 +21,7 @@ Use the [K-Explorer presentation](https://korea-explorer.vercel.app/presentation
 | Shutters | 6,424 ms | 2,600 ms | Start the film behind the panels. Open with `cubic-bezier(.65,0,.35,1)`. |
 | Cover | 6,824 ms | 2,200 ms | Fade in the cover copy. Bring in controls at 7,224 ms. Finish together at 9,024 ms. |
 
-Keep subsequent headings, slide bounds and live demo frames still. Choose one supporting sequence per slide. Use `cubic-bezier(.16,1,.3,1)` for entrances. Use a 240 ms fade for progress or an eyebrow, and 360 ms with a 150 ms offset for an answer after a question.
+On manual slide navigation use a 320 ms opacity transition with 8 px directional offset and easing `cubic-bezier(.2,.65,.25,1)`. Keep headings and live demo frames still during subsequent evidence reveals. Choose one supporting sequence per slide. Use `cubic-bezier(.16,1,.3,1)` for entrances. Use a 240 ms fade for progress or an eyebrow, and 360 ms with a 150 ms offset for an answer after a question.
 
 - The starter reveals `.story-list > li` or `[data-step]` items from 9 px below over 630 ms with 82.5 ms between starts. Use one selector per item.
 - Three `.pipeline > div` nodes rise 10 px over 350 ms starting at 650, 850 and 1,050 ms. If a diagram has a separate introductory stem, draw it at 250 ms for 250 ms, then start its branches at 450 ms in 200 ms steps.
@@ -45,3 +45,7 @@ Use live interaction only when it benefits the argument and its network delay fi
 Isolate demo storage from real accounts. Lazy-load frames. Check both `event.origin` and `event.source` for received messages; send to a specific origin. Leaving a slide pauses demo media and cancels deck automation, but does not automatically suspend every app request.
 
 A static deck does not require a backend, authentication worker, paid generation call, or hosting account because the original project used one.
+
+## Next.js and portable playback
+
+The default generated project uses Next.js App Router with static export. The server renders the editable slide HTML into React elements, while one browser runtime handles the presentation controls and Web Animations API. All slides are available on the same route, so slide changes need no fetch or remount. The portable HTML uses the same runtime and local media. Keep this source of truth synchronized when adding graphics or layouts. Run npm run build after edits and serve out/ with a static HTTP server for exported-app checks. The adjacent root index.html can be opened directly without a server. A static export is also suitable for optional static hosting.

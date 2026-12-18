@@ -65,6 +65,7 @@
   }
   function show(index, { updateHash = true, focus = true, initial = false, animate = true } = {}) {
     cancelEffects();
+    const previousIndex = active;
     active = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((slide, i) => {
       slide.hidden = i !== active;
@@ -79,9 +80,16 @@
     if (updateHash && location.hash !== `#${slide.id}`) history.pushState(null, '', `#${slide.id}`);
     if (focus) slide.querySelector('h1,h2').focus({ preventScroll: true });
     opening.update(active === 0 && !printing, initial);
-    if (animate && active > 0 && !motion.matches && !document.hidden && !printing && !slide.hasAttribute('data-static')) {
-      reveal(slide);
+    const canAnimate = animate && !motion.matches && !document.hidden && !printing &&
+      !slide.hasAttribute('data-static');
+    if (canAnimate && !initial && previousIndex !== active && slide.animate) {
+      const direction = active > previousIndex ? 1 : -1;
+      effects.push(slide.animate([
+        { opacity: .35, transform: `translateX(${direction * 8}px)` },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 320, easing: 'cubic-bezier(.2,.65,.25,1)' }));
     }
+    if (canAnimate && active > 0) reveal(slide);
   }
   previous.addEventListener('click', () => show(active - 1));
   next.addEventListener('click', () => show(active + 1));

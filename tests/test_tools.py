@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "web-presentation"
+SKILL = ROOT / "skills" / "cinematic-presentation"
 spec = importlib.util.spec_from_file_location("audit_deck", SKILL / "scripts" / "audit_deck.py")
 audit_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit_module)

@@ -1,14 +1,14 @@
-# cinematic-presentation-skill · v1.2.0
+# cinematic-presentation-skill · v1.3.0
 
 [한국어](README.md)
 
 **Start with a topic, research files, a paper or a URL.** Codex or Claude Code reads the material, prepares slides, sources, timing and speaker notes, and chooses a photorealistic cover scene.
 
 ```text
-$web-presentation Why are city nights warmer?
+$cinematic-presentation Why are city nights warmer?
 ```
 
-Use `/web-presentation` in Claude Code. The skill invocation remains unchanged.
+Use `/cinematic-presentation` in Claude Code.
 
 This skill for Codex and Claude Code grew out of the **Kravel** graduation presentation for K-Explorer (KoreaExplorer).
 
@@ -20,19 +20,19 @@ The clip shows the original project. Use the arrow keys in the full presentation
 
 ## Bundled starter
 
-The skill builds HTML/CSS/JavaScript slides, speaker notes and a timing plan. The starter works offline and supports browser printing to PDF. PPTX export is unavailable.
+The skill generates a **Next.js App Router** project with speaker notes and a timing plan. A static export provides deployable HTML, while the root `index.html` with adjacent assets opens directly offline. Slides transition over 320 ms with directional movement. Browser printing supports PDF. PPTX export is unavailable.
 
 ![Starter presentation](docs/preview.png)
 
-[Watch the opening and slide motion · 22 s MP4](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.2.0/motion-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
+[Watch the opening and slide motion · 22 s MP4](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.3.0/motion-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
 
 New decks start in **dark mode**. Use the bottom toolbar to switch to light mode. Print uses a light background.
 
-The [KoreaExplorer presentation](https://korea-explorer.vercel.app/presentation/) sets the pace. After 1.4 seconds, the reel runs for 2.824 seconds and settles on the title. At 6.424 seconds the shutters start revealing the [eight-second silent loop](skills/web-presentation/assets/starter/media/cover.mp4). The opening finishes at 9.024 seconds within the first slide's allocation. On later slides the headings stay fixed while lists, process diagrams and numbers animate. See the [motion guide](skills/web-presentation/references/runtime.md#presentation-timing).
+The [KoreaExplorer presentation](https://korea-explorer.vercel.app/presentation/) sets the pace. After 1.4 seconds, the reel runs for 2.824 seconds and settles on the title. At 6.424 seconds the shutters start revealing the [eight-second silent loop](skills/cinematic-presentation/assets/starter/media/cover.mp4). The opening finishes at 9.024 seconds within the first slide's allocation. On later slides the headings stay fixed while lists, process diagrams and numbers animate. See the [motion guide](skills/cinematic-presentation/references/runtime.md#presentation-timing).
 
 ## Install
 
-**[Download the skill only · v1.2.0 ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.2.0/web-presentation-v1.2.0.zip)** and extract it. Copy the resulting `web-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
+**[Download the skill only · v1.3.0 ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.3.0/cinematic-presentation-v1.3.0.zip)** and extract it. Copy the resulting `cinematic-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
 
 ### Ask Codex to install it
 
@@ -40,11 +40,11 @@ Paste this into a Codex chat. The built-in skill installer downloads the skill d
 
 ```text
 $skill-installer
-https://github.com/KeyboardMaestro/cinematic-presentation-skill/tree/main/skills/web-presentation
+https://github.com/KeyboardMaestro/cinematic-presentation-skill/tree/main/skills/cinematic-presentation
 Install this skill.
 ```
 
-Use `$web-presentation` in your next message after installation. If it does not appear, restart Codex. [Official installation guide](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
+Use `$cinematic-presentation` in your next message after installation. If it does not appear, restart Codex. [Official installation guide](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
 
 ### Install in Claude Code
 
@@ -52,16 +52,16 @@ Use `$web-presentation` in your next message after installation. If it does not 
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -R skills/web-presentation ~/.claude/skills/
+cp -R skills/cinematic-presentation ~/.claude/skills/
 ```
 
-Open the project and invoke `/web-presentation`. For a project-only installation, copy the skill directory to that project's `.claude/skills/`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+Open the project and invoke `/cinematic-presentation`. For a project-only installation, copy the skill directory to that project's `.claude/skills/`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
 ### Download a ZIP for Codex
 
-**[Download ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/archive/refs/heads/main.zip)**, extract it, and copy the entire `skills/web-presentation` directory into your personal skill directory.
+**[Download ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/archive/refs/heads/main.zip)**, extract it, and copy the entire `skills/cinematic-presentation` directory into your personal skill directory.
 
-The current documented user location is `~/.agents/skills/`. Keep `web-presentation/SKILL.md`, references, scripts, and assets together. Check for an existing skill before copying. [Official skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+The current documented user location is `~/.agents/skills/`. Keep `cinematic-presentation/SKILL.md`, references, scripts, and assets together. Check for an existing skill before copying. [Official skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ### Clone with Git
 
@@ -71,7 +71,7 @@ Example for macOS/Linux; check that a skill of the same name does not already ex
 git clone https://github.com/KeyboardMaestro/cinematic-presentation-skill.git
 cd cinematic-presentation-skill
 mkdir -p ~/.agents/skills
-cp -R skills/web-presentation ~/.agents/skills/
+cp -R skills/cinematic-presentation ~/.agents/skills/
 ```
 
 If your installer or existing environment uses another location, such as `~/.codex/skills`, follow that environment's configuration. The agent must be able to read `SKILL.md`, follow relative references, and run local scripts.
@@ -82,19 +82,19 @@ Choose one example and send it in chat. Attach files to the same message or use 
 
 | Input | Example |
 | --- | --- |
-| Topic | `$web-presentation Why are city nights warmer?` |
-| Paper | `/web-presentation Make a talk from the attached PDF.` |
-| DOI | `$web-presentation https://doi.org/10.1038/nature14539` |
-| Research | `$web-presentation data/survey.csv data/interviews.md` |
-| Website | `/web-presentation https://korea-explorer.vercel.app/presentation/` |
-| Code | `$web-presentation Explain this repository and its tests.` |
+| Topic | `$cinematic-presentation Why are city nights warmer?` |
+| Paper | `/cinematic-presentation Make a talk from the attached PDF.` |
+| DOI | `$cinematic-presentation https://doi.org/10.1038/nature14539` |
+| Research | `$cinematic-presentation data/survey.csv data/interviews.md` |
+| Website | `/cinematic-presentation https://korea-explorer.vercel.app/presentation/` |
+| Code | `$cinematic-presentation Explain this repository and its tests.` |
 
 ### Optional combined brief
 
 Keep only relevant lines and replace example paths with your own.
 
 ```text
-$web-presentation
+$cinematic-presentation
 Topic — How can students find an empty library seat?
 Materials — attached paper, data/observations.csv, notes.md
 Website — [official source URL]
@@ -108,7 +108,7 @@ Defaults are a general audience, the request language, three minutes excluding Q
 
 For a topic, the agent consults primary sources when browsing is available. For papers, it extracts methods, results and limitations with page or table references. For datasets it checks units, denominators, missing values and calculations. For websites it reads the page and records the URL and section. Inaccessible essential sources may require a file or excerpt. Unverified numbers stay out of the talk. Private data stays out of searches and media prompts.
 
-Open `index.html` to present. See `CONTENT.md` for slide sources and timing and `SCRIPT.md` for the script. To edit a deck, specify the file and requested change.
+Use `npm run dev` for the Next.js development preview or serve the built `out/` directory. Open the root `index.html` directly for an offline presentation. See `CONTENT.md` for slide sources and timing and `SCRIPT.md` for the script. To edit a deck, specify the file and requested change.
 
 ## Make a cover film
 
@@ -121,8 +121,8 @@ The agent chooses a concrete photorealistic scene automatically. A talk on urban
 To replace media manually, create `output/my-talk` as shown below, then choose one command.
 
 ```sh
-python3 skills/web-presentation/scripts/build_cover.py output/my-talk scene.mp4
-python3 skills/web-presentation/scripts/build_cover.py output/my-talk photo.jpg
+python3 skills/cinematic-presentation/scripts/build_cover.py output/my-talk scene.mp4
+python3 skills/cinematic-presentation/scripts/build_cover.py output/my-talk photo.jpg
 ```
 
 MP4, MOV, WebM and M4V inputs require FFmpeg. The helper preserves the motion, repeating or trimming clips to eight seconds. PNG, JPEG, WebP and standalone SVG are also supported. Without FFmpeg, stills use browser motion and no MP4 is created. Install FFmpeg or use `python3 -m pip install imageio-ffmpeg` in a virtual environment. SVG encoding also needs `resvg-py`.
@@ -131,14 +131,17 @@ Edit `data-topics="Campus|Library|Empty seat"`, the cover `h1` and `data-tagline
 
 ## Run the starter without AI
 
-Python 3.9+ is sufficient; no packages are required.
+Use Python 3.9+ and Node.js 20.19+ to generate and build the Next.js starter.
 
 ```sh
-python3 skills/web-presentation/scripts/scaffold.py output/my-talk
-python3 -m http.server 8000 --directory output/my-talk
+python3 skills/cinematic-presentation/scripts/scaffold.py output/my-talk
+cd output/my-talk
+npm install
+npm run build
+npm run preview
 ```
 
-Open [the local presentation](http://localhost:8000). Replace example content in `index.html`, `CONTENT.md`, and `SCRIPT.md`. The scaffolder refuses existing destinations.
+Open [the static Next.js presentation](http://localhost:8000). To develop, run `npm run dev`. For direct offline playback, open the root `index.html`. Replace example content in `index.html`, `CONTENT.md`, and `SCRIPT.md`. The scaffolder refuses existing destinations.
 
 The six-slide example includes light/dark themes, manual navigation, notes, a timer, reduced-motion support, printing, and a readable no-JavaScript fallback. Its 170-second allocation is a plan, not a rehearsal measurement. Notes appear on the audience's screen.
 
@@ -150,8 +153,8 @@ Use arrows/PageUp/PageDown/Space to navigate, Home/End for boundaries, N for not
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 skills/web-presentation/scripts/audit_deck.py skills/web-presentation/assets/starter/index.html
-node --check skills/web-presentation/assets/starter/deck.js
+python3 skills/cinematic-presentation/scripts/audit_deck.py skills/cinematic-presentation/assets/starter/index.html
+node --check skills/cinematic-presentation/assets/starter/deck.js
 ```
 
 Optional browser checks require Node.js 20+ and Playwright for development only:
@@ -160,6 +163,7 @@ Optional browser checks require Node.js 20+ and Playwright for development only:
 npm install --no-save playwright
 npx playwright install chromium
 node tests/browser-smoke.cjs
+node tests/next-smoke.cjs output/my-talk/out
 ```
 
 The Python audit checks HTML structure and direct references, not CSS/JS-internal dependencies, visual quality, factual correctness, or speaking time. Browser checks do not replace a room/projector check and an actual rehearsal.

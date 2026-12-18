@@ -12,7 +12,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const url = pathToFileURL(path.join(__dirname, '../skills/web-presentation/assets/starter/index.html')).href;
+    const url = pathToFileURL(path.join(__dirname, '../skills/cinematic-presentation/assets/starter/index.html')).href;
     await page.goto(url);
     const active = () => page.locator('[data-slide]:visible').getAttribute('id');
     assert.equal(await active(), 'intro');
@@ -139,7 +139,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     assert.equal(await video.getAttribute('src'), null);
     const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'presentation-'));
     try {
-      fs.cpSync(path.join(__dirname, '../skills/web-presentation/assets/starter'), temp, { recursive: true });
+      fs.cpSync(path.join(__dirname, '../skills/cinematic-presentation/assets/starter'), temp, { recursive: true });
       const index = path.join(temp, 'index.html');
       fs.unlinkSync(path.join(temp, 'media/cover.mp4'));
       await page.goto(pathToFileURL(index).href);

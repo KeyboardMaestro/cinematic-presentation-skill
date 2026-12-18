@@ -1,4 +1,0 @@
-interface:
-  display_name: "Cinematic Presentation Skill"
-  short_description: "Turn a topic, paper, data or website into a web talk"
-  default_prompt: "Use $web-presentation to turn my topic, files or URL into a complete dark-mode talk with sources, speaker notes and a photorealistic topic film."

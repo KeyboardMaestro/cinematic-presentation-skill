@@ -1,6 +1,6 @@
 # Starter cover artwork
 
-The starter uses a new image made with the built-in Codex image generator in text-to-image mode. The title and all controls are HTML. The [poster](../skills/web-presentation/assets/starter/media/cover.jpg) and [silent loop](../skills/web-presentation/assets/starter/media/cover.mp4) were rendered from the same image using [build_cover.py](../skills/web-presentation/scripts/build_cover.py).
+The starter uses a new image made with the built-in Codex image generator in text-to-image mode. The title and all controls are HTML. The [poster](../skills/cinematic-presentation/assets/starter/media/cover.jpg) and [silent loop](../skills/cinematic-presentation/assets/starter/media/cover.mp4) were rendered from the same image using [build_cover.py](../skills/cinematic-presentation/scripts/build_cover.py).
 
 ## Image prompt
 

@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "web-presentation"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "cinematic-presentation"
 SCRIPTS = SKILL / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import build_cover
@@ -33,6 +33,9 @@ class TalkTests(unittest.TestCase):
         self.assertNotIn("한 가지 <em>생각", html)
         self.assertNotIn("media/cover", html)
         self.assertFalse((self.deck / "media").exists())
+        self.assertEqual(json.loads((self.deck / "package.json").read_text())["name"], "cinematic-presentation")
+        self.assertTrue((self.deck / "app/page.jsx").exists())
+        self.assertIn("output: 'export'", (self.deck / "next.config.mjs").read_text())
         self.assertIn("survey.csv", html)
         self.assertIn("paper.pdf p. 3", (self.deck / "CONTENT.md").read_text(encoding="utf-8"))
         self.assertIn("&lt;script&gt;", (self.deck / "SCRIPT.md").read_text(encoding="utf-8"))

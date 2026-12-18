@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the standalone starter into a new directory, without overwriting files."""
+"""Create an editable Next.js presentation with a portable HTML copy."""
 import argparse
 from pathlib import Path
 import shutil
@@ -14,7 +14,8 @@ def main():
         parser.exit(2, f"Destination already exists: {destination}\n")
     source = Path(__file__).resolve().parents[1] / "assets" / "starter"
     shutil.copytree(source, destination)
-    print(f"Created {destination}\nPreview: python3 -m http.server 8000 --directory '{destination}'")
+    shutil.copytree(source.parent / "next-app", destination, dirs_exist_ok=True)
+    print(f"Created {destination}\nNext.js: run npm install and npm run dev in the new folder.\nPortable preview: open index.html.")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
-# cinematic-presentation-skill · v1.2.0
+# cinematic-presentation-skill · v1.3.0
 
 [English](README.en.md)
 
 **주제 한 줄, 연구자료, 논문 PDF, 웹사이트 주소 중 하나만 보내세요.** Codex 또는 Claude Code가 자료를 읽고 슬라이드, 대본, 출처, 시간표와 주제에 맞는 실사풍 표지를 만듭니다.
 
 ```text
-$web-presentation 도시의 밤은 왜 더 더울까?
+$cinematic-presentation 도시의 밤은 왜 더 더울까?
 ```
 
-Claude Code에서는 첫 단어를 `/web-presentation`으로 바꿔 주세요. 기존 스킬 호출명은 유지됩니다.
+Claude Code에서는 첫 단어를 `/cinematic-presentation`으로 바꿔 주세요.
 
 K-Explorer(KoreaExplorer) 졸업프로젝트에서 만든 **Kravel · 크래블** 발표자료의 제작 과정을 Codex와 Claude Code에서 쓸 수 있는 스킬로 정리했습니다.
 
@@ -20,21 +20,21 @@ K-Explorer(KoreaExplorer) 졸업프로젝트에서 만든 **Kravel · 크래블*
 
 ## 스킬에 포함된 시작 예제
 
-스킬은 프로젝트의 근거를 바탕으로 HTML/CSS/JavaScript 슬라이드와 발표 대본, 장별 시간표를 만듭니다. 아래 예제는 인터넷 없이 열 수 있습니다. PDF는 브라우저 인쇄로 저장할 수 있으며 PPTX 생성기는 포함하지 않습니다.
+스킬은 **Next.js App Router** 프로젝트와 발표 대본, 장별 시간표를 생성합니다. `npm run build`로 정적 HTML을 내보내고, 루트의 `index.html`을 직접 열어 오프라인 발표도 할 수 있습니다. 장을 넘길 때 320ms 전환 애니메이션이 적용됩니다. PDF는 브라우저 인쇄로 저장할 수 있으며 PPTX 생성기는 포함하지 않습니다.
 
 ![웹 발표자료 시작 예제](docs/preview.png)
 
-[오프닝과 본문 애니메이션 보기 · 22초 MP4](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.2.0/motion-preview.mp4) · [예제 이미지 생성 프롬프트](docs/cover-prompt.md)
+[오프닝과 본문 애니메이션 보기 · 22초 MP4](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.3.0/motion-preview.mp4) · [예제 이미지 생성 프롬프트](docs/cover-prompt.md)
 
 6장짜리 한국어 예제는 **다크 모드**로 시작합니다. 하단의 ‘밝은 테마’ 버튼으로 전환할 수 있고 인쇄할 때는 밝은 배경을 사용합니다.
 
-[KoreaExplorer 발표자료](https://korea-explorer.vercel.app/presentation/)의 속도와 전환 방식을 따릅니다. 첫 화면에서 1.4초 뒤 주제어가 돌기 시작해 2.824초 동안 감속하며 제목에 멈춥니다. 6.424초부터 화면이 위아래로 열리며 [8초 무음 영상](skills/web-presentation/assets/starter/media/cover.mp4)이 재생됩니다. 9.024초에 표지가 완전히 보입니다. 첫 장 15초에 오프닝이 포함되며 전체 170초는 리허설 전 배정값입니다.
+[KoreaExplorer 발표자료](https://korea-explorer.vercel.app/presentation/)의 속도와 전환 방식을 따릅니다. 첫 화면에서 1.4초 뒤 주제어가 돌기 시작해 2.824초 동안 감속하며 제목에 멈춥니다. 6.424초부터 화면이 위아래로 열리며 [8초 무음 영상](skills/cinematic-presentation/assets/starter/media/cover.mp4)이 재생됩니다. 9.024초에 표지가 완전히 보입니다. 첫 장 15초에 오프닝이 포함되며 전체 170초는 리허설 전 배정값입니다.
 
-본문은 제목을 고정하고 목록, 흐름도, 수치에만 순서와 속도를 부여합니다. 수치는 1.5초 동안 함께 올라갑니다. 새 슬라이드에 적용하는 방법은 [모션 가이드](skills/web-presentation/references/runtime.md#presentation-timing)를 참고하세요.
+본문은 제목을 고정하고 목록, 흐름도, 수치에만 순서와 속도를 부여합니다. 수치는 1.5초 동안 함께 올라갑니다. 새 슬라이드에 적용하는 방법은 [모션 가이드](skills/cinematic-presentation/references/runtime.md#presentation-timing)를 참고하세요.
 
 ## 설치
 
-**[스킬만 다운로드 · v1.2.0 ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.2.0/web-presentation-v1.2.0.zip)**을 풀면 바로 `web-presentation` 폴더가 나옵니다. 이 폴더를 Codex는 `~/.agents/skills/`, Claude Code는 `~/.claude/skills/`에 넣으세요. 아래는 설치 도구나 전체 저장소를 이용하는 방법입니다.
+**[스킬만 다운로드 · v1.3.0 ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.3.0/cinematic-presentation-v1.3.0.zip)**을 풀면 바로 `cinematic-presentation` 폴더가 나옵니다. 이 폴더를 Codex는 `~/.agents/skills/`, Claude Code는 `~/.claude/skills/`에 넣으세요. 아래는 설치 도구나 전체 저장소를 이용하는 방법입니다.
 
 ### Codex에 설치 요청하기
 
@@ -42,11 +42,11 @@ Codex 채팅에 아래 내용을 그대로 입력하세요. 내장 `skill-instal
 
 ```text
 $skill-installer
-https://github.com/KeyboardMaestro/cinematic-presentation-skill/tree/main/skills/web-presentation
+https://github.com/KeyboardMaestro/cinematic-presentation-skill/tree/main/skills/cinematic-presentation
 이 스킬을 설치해줘.
 ```
 
-설치 후 새 메시지에서 `$web-presentation`을 선택해 사용하세요. 스킬이 표시되지 않으면 Codex를 재시작한 뒤 확인합니다. [공식 설치 안내](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
+설치 후 새 메시지에서 `$cinematic-presentation`을 선택해 사용하세요. 스킬이 표시되지 않으면 Codex를 재시작한 뒤 확인합니다. [공식 설치 안내](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
 
 ### Claude Code에 설치하기
 
@@ -54,16 +54,16 @@ https://github.com/KeyboardMaestro/cinematic-presentation-skill/tree/main/skills
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -R skills/web-presentation ~/.claude/skills/
+cp -R skills/cinematic-presentation ~/.claude/skills/
 ```
 
-발표할 프로젝트를 열고 `/web-presentation`으로 호출합니다. 특정 프로젝트에만 설치하려면 해당 프로젝트의 `.claude/skills/`에 스킬 폴더를 넣으세요. [Claude Code 공식 문서](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+발표할 프로젝트를 열고 `/cinematic-presentation`으로 호출합니다. 특정 프로젝트에만 설치하려면 해당 프로젝트의 `.claude/skills/`에 스킬 폴더를 넣으세요. [Claude Code 공식 문서](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
 ### Codex에 ZIP으로 직접 설치하기
 
-**[ZIP 다운로드](https://github.com/KeyboardMaestro/cinematic-presentation-skill/archive/refs/heads/main.zip)** → 압축 해제 → `skills/web-presentation` 폴더 전체를 개인 스킬 디렉터리에 복사하세요.
+**[ZIP 다운로드](https://github.com/KeyboardMaestro/cinematic-presentation-skill/archive/refs/heads/main.zip)** → 압축 해제 → `skills/cinematic-presentation` 폴더 전체를 개인 스킬 디렉터리에 복사하세요.
 
-현재 공식 문서의 개인 스킬 경로는 `~/.agents/skills/`입니다. 폴더 안에 `web-presentation/SKILL.md`와 참고 문서·스크립트·예제가 함께 있어야 합니다. 같은 이름의 스킬이 있다면 기존 내용을 먼저 확인하세요. [공식 경로 안내](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+현재 공식 문서의 개인 스킬 경로는 `~/.agents/skills/`입니다. 폴더 안에 `cinematic-presentation/SKILL.md`와 참고 문서·스크립트·예제가 함께 있어야 합니다. 같은 이름의 스킬이 있다면 기존 내용을 먼저 확인하세요. [공식 경로 안내](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ### Codex에 Git으로 설치하기
 
@@ -73,7 +73,7 @@ macOS/Linux에서 사용하는 예입니다. 복사 전에 같은 이름의 스�
 git clone https://github.com/KeyboardMaestro/cinematic-presentation-skill.git
 cd cinematic-presentation-skill
 mkdir -p ~/.agents/skills
-cp -R skills/web-presentation ~/.agents/skills/
+cp -R skills/cinematic-presentation ~/.agents/skills/
 ```
 
 설치 도구나 기존 환경이 `~/.codex/skills` 등 다른 경로를 사용한다면 해당 환경의 설정을 따르세요. `SKILL.md`와 상대 경로의 참고 문서·스크립트를 읽고 실행할 수 있는 에이전트 환경이 필요합니다.
@@ -84,19 +84,19 @@ cp -R skills/web-presentation ~/.agents/skills/
 
 | 가지고 있는 자료 | 그대로 따라 쓰는 예시 |
 | --- | --- |
-| 주제 한 줄 | `$web-presentation 도시의 밤은 왜 더 더울까?` |
-| 논문 PDF 첨부 | `/web-presentation 첨부한 논문으로 발표자료 만들어줘.` |
-| 논문 DOI | `$web-presentation https://doi.org/10.1038/nature14539` |
-| 연구자료 | `$web-presentation 자료/설문.csv 자료/인터뷰.md` |
-| 웹사이트 | `/web-presentation https://korea-explorer.vercel.app/presentation/` |
-| 프로젝트 | `$web-presentation 현재 저장소의 구현과 테스트를 소개해줘.` |
+| 주제 한 줄 | `$cinematic-presentation 도시의 밤은 왜 더 더울까?` |
+| 논문 PDF 첨부 | `/cinematic-presentation 첨부한 논문으로 발표자료 만들어줘.` |
+| 논문 DOI | `$cinematic-presentation https://doi.org/10.1038/nature14539` |
+| 연구자료 | `$cinematic-presentation 자료/설문.csv 자료/인터뷰.md` |
+| 웹사이트 | `/cinematic-presentation https://korea-explorer.vercel.app/presentation/` |
+| 프로젝트 | `$cinematic-presentation 현재 저장소의 구현과 테스트를 소개해줘.` |
 
 ### 여러 자료를 함께 쓰는 양식
 
 아래에서 필요한 줄만 남기세요. 파일명과 주소는 본인 자료로 바꾸면 됩니다.
 
 ```text
-$web-presentation
+$cinematic-presentation
 주제 — 도서관의 빈자리를 어떻게 더 빨리 찾을까?
 자료 — 첨부 논문 PDF, 자료/좌석관찰.csv, 자료/인터뷰.md
 웹사이트 — [공식 자료 URL]
@@ -112,7 +112,7 @@ $web-presentation
 - 논문은 연구 질문, 방법, 결과, 한계를 구분하고 쪽이나 표 번호를 남깁니다. 연구자료는 표본과 단위, 결측치, 계산 근거를 확인합니다.
 - 사이트는 본문과 출처를 읽습니다. 로그인 등으로 핵심 자료를 읽지 못하면 필요한 파일이나 발췌문을 요청합니다. 비공개 자료는 검색어나 영상 생성 요청에 넣지 않습니다.
 
-완성된 폴더에서 `index.html`을 열면 발표가 시작됩니다. `CONTENT.md`에는 장별 근거와 시간, `SCRIPT.md`에는 대본이 들어 있습니다. 슬라이드의 노트는 청중 화면에도 보입니다. 기존 자료는 `$web-presentation presentation/index.html의 비교 장을 개선해줘`처럼 수정할 수 있습니다.
+완성된 Next.js 프로젝트에서 `npm run dev`로 개발 미리보기를 열거나, 빌드된 `out/` 폴더를 정적 서버로 실행하세요. 바로 발표하려면 루트의 `index.html`과 인접 파일을 함께 보관하고 브라우저에서 열면 됩니다. `CONTENT.md`에는 장별 근거와 시간, `SCRIPT.md`에는 대본이 들어 있습니다. 슬라이드의 노트는 청중 화면에도 보입니다. 기존 자료는 `$cinematic-presentation presentation/index.html의 비교 장을 개선해줘`처럼 수정할 수 있습니다.
 
 ## 표지 영상 만들기
 
@@ -127,8 +127,8 @@ $web-presentation
 아래 예제 실행 절차로 `output/my-talk`를 먼저 만든 뒤 저장소 루트에서 원하는 명령 하나를 실행하세요.
 
 ```sh
-python3 skills/web-presentation/scripts/build_cover.py output/my-talk scene.mp4
-python3 skills/web-presentation/scripts/build_cover.py output/my-talk photo.jpg
+python3 skills/cinematic-presentation/scripts/build_cover.py output/my-talk scene.mp4
+python3 skills/cinematic-presentation/scripts/build_cover.py output/my-talk photo.jpg
 ```
 
 동영상은 MP4, MOV, WebM, M4V를 지원합니다. FFmpeg가 원본의 움직임을 유지하고 짧은 클립은 반복해 8초 분량을 만듭니다. PNG, JPEG, WebP, 자체 포함 SVG도 지원합니다. FFmpeg가 없으면 사진은 브라우저에서 움직이며 MP4는 만들어지지 않습니다. 동영상 입력에는 FFmpeg가 필요합니다. 가상환경에서 `python3 -m pip install imageio-ffmpeg`로 설치할 수 있습니다. SVG 변환에는 `resvg-py`도 필요합니다.
@@ -137,14 +137,17 @@ python3 skills/web-presentation/scripts/build_cover.py output/my-talk photo.jpg
 
 ## AI 없이 예제 실행
 
-Python 3.9 이상이면 추가 패키지 없이 시작할 수 있습니다.
+Python 3.9 이상과 Node.js 20.19 이상으로 예제를 생성하고 Next.js 정적 빌드를 실행합니다.
 
 ```sh
-python3 skills/web-presentation/scripts/scaffold.py output/my-talk
-python3 -m http.server 8000 --directory output/my-talk
+python3 skills/cinematic-presentation/scripts/scaffold.py output/my-talk
+cd output/my-talk
+npm install
+npm run build
+npm run preview
 ```
 
-브라우저에서 [로컬 예제](http://localhost:8000)를 엽니다. `index.html`의 예제 내용을 실제 프로젝트로 바꾸고, `CONTENT.md`와 `SCRIPT.md`를 함께 수정하세요. 생성 스크립트는 기존 디렉터리를 덮어쓰지 않습니다.
+브라우저에서 [Next.js 정적 예제](http://localhost:8000)를 엽니다. 개발 모드에서는 `npm run dev`를 실행합니다. 인터넷 연결 없이 발표할 때는 프로젝트 루트의 `index.html`을 직접 열 수 있습니다. `index.html`의 예제 내용을 실제 프로젝트로 바꾸고, `CONTENT.md`와 `SCRIPT.md`를 함께 수정하세요. 생성 스크립트는 기존 디렉터리를 덮어쓰지 않습니다.
 
 | 조작 | 동작 |
 | --- | --- |
@@ -163,7 +166,7 @@ python3 -m http.server 8000 --directory output/my-talk
 ## 구성과 검증
 
 ```text
-skills/web-presentation/
+skills/cinematic-presentation/
   SKILL.md                  스킬 진입점
   agents/openai.yaml        Codex 표시 정보
   references/               스토리·근거·디자인·런타임·검토 지침
@@ -171,22 +174,24 @@ skills/web-presentation/
   scripts/scaffold.py        독립 예제 생성
   scripts/build_cover.py     표지 이미지와 MP4 적용
   scripts/audit_deck.py      HTML 구조 검사
-  assets/starter/            실행 가능한 예제와 대본
+  assets/starter/            실행 가능한 HTML 예제와 대본
+  assets/next-app/           Next.js App Router, 정적 빌드 템플릿
 tests/                      생성·검사 도구 및 브라우저 동작 검증
 ```
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 skills/web-presentation/scripts/audit_deck.py skills/web-presentation/assets/starter/index.html
-node --check skills/web-presentation/assets/starter/deck.js
+python3 skills/cinematic-presentation/scripts/audit_deck.py skills/cinematic-presentation/assets/starter/index.html
+node --check skills/cinematic-presentation/assets/starter/deck.js
 ```
 
-브라우저 검증을 실행하려면 Node.js 20 이상과 개발용 Playwright가 추가로 필요합니다. 이 의존성은 발표자료 실행에는 필요하지 않습니다.
+브라우저 검증을 실행하려면 Node.js 20 이상과 개발용 Playwright가 추가로 필요합니다. Playwright는 브라우저 테스트에만 필요합니다.
 
 ```sh
 npm install --no-save playwright
 npx playwright install chromium
 node tests/browser-smoke.cjs
+node tests/next-smoke.cjs output/my-talk/out
 ```
 
 구조 검사는 슬라이드 ID, 제목, 노트, 배정 시간과 HTML의 직접 파일 참조를 확인합니다. CSS/JS 내부 참조, 시각 품질, 사실 정확성, 실측 시간은 검사하지 않습니다. 브라우저 검증도 실제 프로젝터 현장 확인과 리허설을 대신하지 않습니다.

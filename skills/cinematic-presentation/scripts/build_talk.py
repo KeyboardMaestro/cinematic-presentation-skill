@@ -11,7 +11,8 @@ import tempfile
 from audit_deck import audit
 from build_cover import build, START, END
 
-STARTER = Path(__file__).resolve().parents[1] / "assets" / "starter"
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+STARTER = ASSETS / "starter"
 
 
 def required(obj, key):
@@ -124,6 +125,7 @@ def create(plan, destination, media, poster_only=False):
         result = audit(deck / "index.html")
         if result["errors"]:
             raise ValueError(", ".join(result["errors"]))
+        shutil.copytree(ASSETS / "next-app", deck, dirs_exist_ok=True)
         deck.rename(destination)
         return result
 

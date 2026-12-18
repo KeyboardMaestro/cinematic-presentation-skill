@@ -44,4 +44,16 @@ The first slide is the cover. Each subsequent slide has a heading and 1–3 shor
 python3 "<skill-directory>/scripts/build_talk.py" plan.json presentation --media scene.mp4
 ```
 
-Pass a local photo in place of scene.mp4 for still-based motion. Use --text-only for a requested text opening or when no suitable visual can be produced. The builder creates index.html, CONTENT.md and SCRIPT.md, renders media and audits the deck. Fix errors and rerun. Customize the resulting HTML for charts, figures, screenshots or distinct layouts, localize controls for the requested language, and audit again. Review source accuracy, slide fit, notes, output path and media before delivering.
+Pass a local photo in place of scene.mp4 for still-based motion. Use --text-only for a requested text opening or when no suitable visual can be produced. The builder creates a Next.js App Router project, with index.html as the shared editable slide source, local assets, CONTENT.md and SCRIPT.md. It renders media and audits the deck. Fix errors and rerun. Customize the resulting HTML for charts, figures, screenshots or distinct layouts, localize controls for the requested language, and audit again. Review source accuracy, slide fit, notes, output path and media before delivering.
+
+### Build and preview the Next.js deliverable
+
+Use Node.js 20.19+ and run these commands inside the generated presentation directory.
+
+```sh
+npm install
+npm run build
+npm run preview
+```
+
+Open http://localhost:8000 for the static export. The `out/` directory contains the deployable HTML, CSS, JavaScript and media. For development use `npm run dev`. The source `index.html` at the project root also works directly in a browser with adjacent files, including in offline rooms. Edit the shared slide HTML and CSS, or extend `app/` for React-specific components. Store added local figures, fonts and footage under media/ so both playback modes can access them. Rebuild after edits. For private/local talks, keep all output local unless publication is requested.

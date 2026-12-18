@@ -1,13 +1,13 @@
 ---
-name: web-presentation
-description: Turn a topic, research notes, dataset, paper PDF, DOI, website URL or repository into a complete cinematic HTML presentation with sourced slides, speaker notes, timing and a photorealistic cover film. Use for new talks, capstones, research presentations or refinements to existing web decks.
+name: cinematic-presentation
+description: Turn a topic, research notes, dataset, paper PDF, DOI, website URL or repository into a complete Next.js cinematic presentation with sourced slides, speaker notes, timing, a photorealistic cover film and a portable HTML version. Use for new talks, capstones, research presentations or refinements to existing web decks.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Cinematic Presentation Skill
 
-Turn a project's actual evidence into a presentation a person can deliver. Use the existing deck when one exists; use the bundled starter for a new standalone HTML deck. No paid model, hosting service, special font, or media provider is required.
+Turn a project's actual evidence into a presentation a person can deliver. Use the existing deck when one exists; use the bundled Next.js and HTML starter for a new deck. The generated Next.js App Router app uses static export and a portable HTML copy. No paid model or hosting service is required.
 
 ## Establish the brief and evidence
 
@@ -27,7 +27,7 @@ Budget speech, media, transitions, and demo delays together, leaving contingency
 
 ## Implement
 
-For a new talk, use the plan and `scripts/build_talk.py` workflow in [intake.md](references/intake.md). Run the builder yourself. Keep the internal plan out of the user's input requirements. For a custom layout use `scripts/scaffold.py` and replace every example claim, asset, note and timing. Edit existing decks in place without overwriting unrelated work.
+For a new talk, use the plan and `scripts/build_talk.py` workflow in [intake.md](references/intake.md). Run the builder yourself, then install dependencies and run `npm run build` in the generated project. Verify the actual Next.js preview. Keep the internal plan out of the user's input requirements. For a custom layout use `scripts/scaffold.py` and replace every example claim, asset, note and timing. Edit existing decks in place without overwriting unrelated work.
 
 Read [design.md](references/design.md) before composition and [runtime.md](references/runtime.md) before navigation, animation, video, canvas, or embedded demos.
 
@@ -49,4 +49,4 @@ It checks local HTML references, unique IDs, per-slide headings/notes, and posit
 
 Inspect the rendered deck at the presentation size, a short laptop viewport, and a narrow screen when available. Check navigation, interactive controls, rapid re-entry, reduced motion, print, notes, media, and offline dependencies. Use [review.md](references/review.md) for relevant checks. If browser access is unavailable, report that limit and do not call the deck visually verified.
 
-Deliver the deck, editable sources, script, evidence links, preview command, and verification results. Publishing and paid services follow the user's authorization; invoking this skill alone does not request them.
+Deliver the Next.js project, its static export in `out/`, the directly openable `index.html` with its adjacent assets, speaker script, evidence links, preview command, and verification results. Tell the user if the Next.js build could not be completed. Publishing and paid services follow the user's authorization; invoking this skill alone does not request them.
