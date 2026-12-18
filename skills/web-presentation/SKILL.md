@@ -2,7 +2,7 @@
 name: web-presentation
 description: Create or refine HTML project presentations with a topic spinner, an illustrated video cover, timed narrative and speaker notes. Use for capstone talks, technical demos and project pitches delivered in a browser. Respect requests for other formats.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Web Presentation
@@ -39,9 +39,9 @@ The command refuses an existing destination. It copies a dependency-free HTML/CS
 
 Read [design.md](references/design.md) before composition and [runtime.md](references/runtime.md) before navigation, animation, video, canvas, or embedded demos.
 
-For a new deck or a requested opening redesign, follow [opening.md](references/opening.md). Replace the example topics and artwork. Generate a topic-specific image with the host's image tool or author a local SVG, then run `scripts/build_cover.py` to integrate the poster and film. Include the 2.4-second opening in the first slide's allocation. Respect static/no-media requests. Do not replace an existing opening during unrelated edits.
+For a new deck or a requested opening redesign, follow [opening.md](references/opening.md). Replace the example topics and artwork. Generate a topic-specific image with the host's image tool or author a local SVG, then run `scripts/build_cover.py` to integrate the poster and film. Include the 9.024-second opening in the first slide's allocation. Respect static/no-media requests. Do not replace an existing opening during unrelated edits.
 
-Prefer light, high-contrast surfaces for an unspecified projector setting. Honor an established dark or branded direction. Choose one expressive device that supports the story, such as a typographic opening or synchronized diagram reveal. Preserve chart scales, geographic projections, source data, and semantic colors.
+Start new decks in dark mode with a light toggle and light print output. Follow the KoreaExplorer timing in [runtime.md](references/runtime.md#presentation-timing). Keep headings fixed and animate supporting content. Honor explicit theme preferences and preserve existing designs. Choose one expressive device that supports the story, such as a typographic opening or synchronized diagram reveal. Preserve chart scales, geographic projections, source data, and semantic colors.
 
 Default content remains understandable without completing an animation. Controls and text entry retain native behavior; background clicks must not swallow links, form input, selection, or drag gestures. Navigation stays manual unless automatic playback is requested. A timer does not imply automatic advancement.
 

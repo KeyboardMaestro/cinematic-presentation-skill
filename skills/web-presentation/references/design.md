@@ -1,6 +1,6 @@
 # Stage design
 
-Honor the user's chosen identity. For an unspecified lecture-room projector, start with white or warm white, near-black ink, readable secondary text, one accent, and flat diagrams. Dark cinematic treatments depend on the room; a laptop screenshot cannot establish projector visibility.
+Honor the user's chosen identity. Default to a dark stage (#101010), near-white ink (#f2f2f2), legible secondary text and one accent. Keep a light mode for bright rooms and print. Check both themes on the actual projector when possible.
 
 Use semantic tokens for background, surface, ink, muted text, accent, and rule. Update roles together when theming. Photos, map tiles, and status colors retain meaning. Consolidate the current system rather than accumulating overrides from past themes.
 

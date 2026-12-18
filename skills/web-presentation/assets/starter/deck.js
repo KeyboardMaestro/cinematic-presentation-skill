@@ -10,6 +10,8 @@
   const interactive = 'a,button,input,textarea,select,label,summary,details,iframe,video,audio,[contenteditable]:not([contenteditable="false"]),[role="button"],[data-no-advance]';
   let active = 0;
   let effects = [];
+  let countFrame;
+  let counts = [];
   let pointer = null;
   let printing = false;
   let timerStarted = null;
@@ -20,6 +22,40 @@
   function cancelEffects() {
     effects.forEach(effect => effect.cancel());
     effects = [];
+    cancelAnimationFrame(countFrame);
+    counts.forEach(({ node, text }) => { node.textContent = text; });
+    counts = [];
+  }
+
+  function reveal(slide) {
+    // Leave the heading and frame fixed. Build up the supporting evidence.
+    function move(node, duration, delay = 0, opacity = .5, y = 0) {
+      if (!node?.animate) return;
+      effects.push(node.animate([
+        { opacity, transform: `translateY(${y}px)` },
+        { opacity: 1, transform: 'none' }
+      ], { duration, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    }
+    move(progress, 240, 0, .4);
+    move(slide.querySelector('.eyebrow'), 240);
+    slide.querySelectorAll('.comparison > *, .lede, .slide-foot').forEach((node, i) => move(node, 360, i * 150, 0));
+    slide.querySelectorAll('.story-list > li, [data-step]').forEach((node, i) => move(node, 630, i * 82.5, .55, 9));
+    slide.querySelectorAll('.pipeline > div').forEach((node, i) => move(node, 350, 650 + i * 200, .12, 10));
+    slide.querySelectorAll('.pipeline > b').forEach((node, i) => move(node, 350, 650 + i * 200, 0));
+
+    counts = [...slide.querySelectorAll('[data-count]')].map(node => ({
+      node, text: node.textContent, value: Number(node.textContent)
+    })).filter(({ value, text }) => Number.isSafeInteger(value) && value >= 0 && text.trim());
+    if (!counts.length) return;
+    const started = performance.now();
+    function paint(now) {
+      const t = Math.max(0, Math.min(1, (now - started) / 1500));
+      counts.forEach(({ node, text, value }) => {
+        node.textContent = t === 1 ? text : String(Math.floor(value * t * (2 - t)));
+      });
+      if (t < 1) countFrame = requestAnimationFrame(paint);
+    }
+    paint(started);
   }
   function indexFromHash() {
     let id;
@@ -27,7 +63,7 @@
     const index = slides.findIndex(slide => slide.id === id);
     return index < 0 ? 0 : index;
   }
-  function show(index, { updateHash = true, focus = true, initial = false } = {}) {
+  function show(index, { updateHash = true, focus = true, initial = false, animate = true } = {}) {
     cancelEffects();
     active = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((slide, i) => {
@@ -43,12 +79,8 @@
     if (updateHash && location.hash !== `#${slide.id}`) history.pushState(null, '', `#${slide.id}`);
     if (focus) slide.querySelector('h1,h2').focus({ preventScroll: true });
     opening.update(active === 0 && !printing, initial);
-    if (!motion.matches && !document.hidden && !printing && !document.querySelector('#opening')?.open) {
-      const heading = slide.querySelector('h1,h2');
-      if (heading.animate) effects.push(heading.animate([
-        { opacity: 0, transform: 'translateY(18px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' }));
+    if (animate && active > 0 && !motion.matches && !document.hidden && !printing && !slide.hasAttribute('data-static')) {
+      reveal(slide);
     }
   }
   previous.addEventListener('click', () => show(active - 1));
@@ -123,7 +155,7 @@
     syncMotion();
     slides.forEach(slide => { slide.inert = false; });
   });
-  window.addEventListener('afterprint', () => { printing = false; show(active, { updateHash: false, focus: false }); });
+  window.addEventListener('afterprint', () => { printing = false; show(active, { updateHash: false, focus: false, animate: false }); });
   window.addEventListener('pagehide', () => { opening.update(false); cancelEffects(); clearInterval(timerInterval); });
   window.addEventListener('pageshow', event => {
     if (event.persisted) syncMotion();

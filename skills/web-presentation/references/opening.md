@@ -5,9 +5,9 @@ For a new deck, create the opening at authoring time. The browser only reads loc
 ## Pick the words and the shot
 
 1. Extract the audience's problem, the project's action and the outcome from the brief or source. Use three to six short terms in the talk's language, ordered to lead into the title. Honor supplied keywords. Avoid an unsupported outcome or a generic list of technologies.
-2. Set the first slide's `data-topics` to these terms separated by `|`. Set its `h1` to a short stage title. The reel appends the title automatically. Keep the title legible on one line in the reel. For example, a campus seat finder might use `공강|도서관|빈자리|실시간 지도` and the title `지금, 어디에 앉을까?`.
+2. Set the first slide's `data-topics` to these terms separated by `|`. Set its `h1` to a short stage title. The reel appends the title automatically. Replace the sample `data-tagline` with one short supporting line or remove it. Keep the title legible on one line in the reel. For example, a campus seat finder might use `공강|도서관|빈자리|실시간 지도` and the title `지금, 어디에 앉을까?`.
 3. Translate the central idea into a concrete scene. For the seat finder, use a reading room at dusk with a single sunlit empty chair on the right. For a recycling sorter, use a conveyor carrying a single separated material. Do not generate screenshots, test results, or purported documentary evidence.
-4. Use the requested brand, palette and art direction. Compose a landscape 16:9 image with a quiet left 45% for live HTML type, a clear focal point around 70% across and enough edge clearance for a 6.4% camera move. Avoid text, logos and watermarks inside the illustration. Inspect the result and revise the composition if it obscures the title.
+4. Use the requested brand, palette and art direction. Default to a near-black background with a clearly lit subject. Compose a landscape 16:9 image with a quiet left 45% for live HTML type, a clear focal point around 70% across and enough edge clearance for a 6.4% camera move. Avoid text, logos and watermarks inside the illustration. Inspect the result and revise the composition if it obscures the title.
 
 ## Make the media
 
@@ -26,4 +26,4 @@ With no encoder, the helper uses browser motion on the supplied image. Use `--po
 
 ## Check the handoff
 
-The spinner lasts 2.4 seconds inside the first slide's allocation. It runs once on a fresh cover load. Click, Esc, Space or a navigation arrow skips to the cover without advancing. Direct links to other slides bypass it. The video starts muted on the cover and pauses on exit. Test quick skips, back navigation, manual pause, a missing MP4, reduced motion, print, mobile cropping and the static poster. Generated visuals illustrate the topic and must not be presented as measured evidence.
+The full [opening sequence](runtime.md#presentation-timing) takes 9.024 seconds inside the first slide's allocation. It runs once on a fresh cover load. Click, Esc, Space or a navigation arrow skips to the cover without advancing. Direct links to other slides bypass it. The video starts muted on the cover and pauses on exit. Test quick skips, back navigation, manual pause, a missing MP4, reduced motion, print, mobile cropping and the static poster. Generated visuals illustrate the topic and must not be presented as measured evidence.

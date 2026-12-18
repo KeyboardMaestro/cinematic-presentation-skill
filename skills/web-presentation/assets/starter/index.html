@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Web Presentation · 시작 예제</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="opening.css">
@@ -12,13 +12,19 @@
 </head>
 <body>
   <dialog id="opening" aria-label="발표 주제 소개">
-    <div class="reel-window" aria-hidden="true"><div id="reel"></div></div>
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="opening-copy" aria-hidden="true">
+      <div class="reel-window"><div id="reel"></div></div>
+      <p class="opening-tagline"></p>
+      <div class="opening-line"></div>
+    </div>
     <button type="button" autofocus>건너뛰기 <kbd>Esc</kbd></button>
   </dialog>
   <header class="masthead"><a href="#intro" aria-label="첫 장으로">PRESENTATION<span> / </span>LAB</a><span>시작 예제 · 실제 연구 결과 아님</span></header>
   <main id="deck" aria-label="발표자료">
     <section id="intro" data-slide data-seconds="15" aria-labelledby="intro-title"
-             data-topics="관찰|질문|근거|이야기|발표">
+             data-tagline="복잡한 프로젝트를 하나의 이야기로." data-topics="관찰|질문|근거|이야기|발표">
       <div class="cover-art" aria-hidden="true">
       <!-- cover-media:start -->
       <img data-cover-poster src="media/cover.jpg" alt="">
@@ -52,7 +58,7 @@
     <section id="budget" data-slide data-seconds="40" aria-labelledby="budget-title">
       <p class="eyebrow">05 / THE REHEARSAL</p>
       <h2 id="budget-title" tabindex="-1">시간도<br><em>설계의 일부.</em></h2>
-      <div class="budget"><div><p class="number">170<span>초</span></p><p>예제 6장의 배정 합계</p></div><div><p class="number secondary">10<span>초</span></p><p>3분 제한에서 남긴 여유</p></div></div>
+      <div class="budget"><div><p class="number" aria-label="170초" role="img"><b data-count aria-hidden="true">170</b><span>초</span></p><p>예제 6장의 배정 합계</p></div><div><p class="number secondary" aria-label="10초" role="img"><b data-count aria-hidden="true">10</b><span>초</span></p><p>3분 제한에서 남긴 여유</p></div></div>
       <p class="qualification">시간 배정 예시입니다. 실제 발표시간은 대본을 읽고 측정하세요.</p>
       <div data-notes hidden>15+30+30+35+40+20=170초입니다. 이 숫자는 계획이며 실제 리허설 측정값이 아닙니다. 전환과 멈춤을 포함해 읽고, 넘치면 보조 내용을 먼저 덜어내세요.</div>
     </section>
@@ -66,7 +72,7 @@
   </main>
   <nav class="controls" aria-label="발표 조작">
     <button id="previous" type="button" aria-label="이전 장">←</button><output id="progress" aria-live="polite">1 / 6</output><button id="next" type="button" aria-label="다음 장">→</button>
-    <button id="notes-toggle" type="button">노트 <kbd>N</kbd></button><button id="theme-toggle" type="button" aria-pressed="false">어두운 테마</button>
+    <button id="notes-toggle" type="button">노트 <kbd>N</kbd></button><button id="theme-toggle" type="button" aria-pressed="true" aria-label="다크 모드">밝은 테마</button>
     <button id="timer-toggle" type="button" aria-pressed="false" aria-label="발표 타이머 시작 또는 정지">00:00</button><button id="timer-reset" type="button" aria-label="타이머 초기화">↺</button>
   </nav>
   <dialog id="notes" aria-labelledby="notes-title"><h2 id="notes-title">발표 노트</h2><p class="notice">이 화면의 노트는 청중에게도 보입니다.</p><p id="notes-content"></p><form method="dialog"><button>닫기 · Esc</button></form></dialog>

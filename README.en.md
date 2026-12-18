@@ -1,24 +1,32 @@
-# Presentation Skill v1.1.0
+# Presentation Skill v1.1.1
 
 [한국어](README.md)
 
 **Turn project code and evidence into a browser presentation you can deliver.**
 
-An agent skill distilled from the KoreaExplorer graduation-project presentation workflow: narrative, speaker script, timing, projector readability, animation cleanup, and evidence-based claims.
+This skill for Codex and Claude Code grew out of the **Kravel** graduation presentation for K-Explorer (KoreaExplorer).
 
-The output is HTML/CSS/JavaScript, not editable PPTX. No particular model, paid API, hosting account, or external media is required. The included Korean example makes no real project-performance claims.
+[![The original K-Explorer presentation moves from a Seoul night scene and globe to a diagram of Kravel AI services.](docs/k-explorer.gif)](https://korea-explorer.vercel.app/presentation/)
+
+**[Open the full K-Explorer presentation ↗](https://korea-explorer.vercel.app/presentation/)** · [Install](#install) · [Brief template and example](#use) · [Make a cover film](#make-a-cover-film)
+
+The clip shows the original project. Use the arrow keys in the full presentation and Esc to skip its opening.
+
+## Bundled starter
+
+The skill builds HTML/CSS/JavaScript slides, speaker notes and a timing plan. The starter works offline and supports browser printing to PDF. PPTX export is unavailable.
 
 ![Starter presentation](docs/preview.png)
 
-[Watch the full opening · 10.4 s MP4](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.0/opening-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
+[Watch the opening and slide motion · 22 s MP4](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.1/motion-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
 
-The 2.4-second opening cycles through the topic keywords and lands on the slide title. An [eight-second silent film](skills/web-presentation/assets/starter/media/cover.mp4) made from an original illustration then loops behind the cover. The opening is included in the first slide's time allocation.
+New decks start in **dark mode**. Use the bottom toolbar to switch to light mode. Print uses a light background.
 
-[Install](#install) · [Brief template and example](#use) · [Make a cover film](#make-a-cover-film)
+The [KoreaExplorer presentation](https://korea-explorer.vercel.app/presentation/) sets the pace. After 1.4 seconds, the reel runs for 2.824 seconds and settles on the title. At 6.424 seconds the shutters start revealing the [eight-second silent loop](skills/web-presentation/assets/starter/media/cover.mp4). The opening finishes at 9.024 seconds within the first slide's allocation. On later slides the headings stay fixed while lists, process diagrams and numbers animate. See the [motion guide](skills/web-presentation/references/runtime.md#presentation-timing).
 
 ## Install
 
-**[Download the skill only · v1.1.0 ZIP](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.0/web-presentation-v1.1.0.zip)** and extract it. Copy the resulting `web-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
+**[Download the skill only · v1.1.1 ZIP](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.1/web-presentation-v1.1.1.zip)** and extract it. Copy the resulting `web-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
 
 ### Ask Codex to install it
 
@@ -78,7 +86,7 @@ Format — [duration, Q&A included or separate, language, aspect ratio]
 Takeaway — [one sentence]
 Evidence — [path or attachment, supported claim and limits]
 Include or exclude — [implemented features, plans, private details]
-Opening — [3–6 short keywords in order] → [short title]
+Opening — [3–6 short keywords in order] → [short title] → [one-line tagline]
 Cover — [scene, focal subject, palette, reference art or motion preference]
 Deliverables — [output folder, HTML deck, script, time plan]
 ```
@@ -126,7 +134,7 @@ python3 skills/web-presentation/scripts/build_cover.py output/my-talk artwork.pn
 - Use a landscape PNG, JPEG, WebP or self-contained SVG. The default layout expects quiet space on the left and a focal subject on the right.
 - FFmpeg with libx264 renders a slow camera move over one still into an eight-second silent MP4 and saves a static poster. The helper updates the cover HTML. Without FFmpeg, the browser animates the poster and no MP4 is produced.
 - To encode MP4, install FFmpeg or run `python3 -m pip install imageio-ffmpeg` in a virtual environment. For SVG encoding also install `resvg-py` or export PNG. Pass `--poster-only` for browser motion with no extra packages.
-- Edit the first slide's `data-topics="Campus|Library|Empty seat|Live map"`. The final phrase comes from its `h1`. Empty the attribute to skip the opening.
+- Edit the first slide's `data-topics="Campus|Library|Empty seat|Live map"`. The final phrase comes from its `h1`. Set `data-tagline` to a short line below the title. Empty the attribute to skip the opening.
 - Add `data-static` to the first slide's `<section>` to skip both the spinner and the cover motion.
 
 ## Run the starter without AI
@@ -166,6 +174,6 @@ The Python audit checks HTML structure and direct references, not CSS/JS-interna
 
 ## Scope and contribution
 
-The source project's team details, raw surveys/model responses, photos, video, characters, fonts, map assets, and deployment configuration are excluded. Instructions derive from the workflow; the public example code is newly written. Documents, scripts, and examples use the [MIT License](LICENSE). Check rights for assets you add.
+The README includes a short recording of the original presentation. The skill ZIP excludes the source project's team details, raw surveys/model responses, photos, video, characters, fonts, map assets, and deployment configuration. Instructions derive from the workflow; the public example code is newly written. Documents, scripts, and examples use the [MIT License](LICENSE). Check rights for assets you add.
 
 Issues and PRs are welcome. Include a reproducible request and expected/observed behavior; remove personal information and credentials from examples.
