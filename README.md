@@ -16,18 +16,40 @@ HTML/CSS/JavaScript 웹 발표자료용입니다. PPTX 생성기는 포함하지
 
 ## 설치
 
-저장소를 내려받고 `skills/web-presentation` 폴더를 사용하는 에이전트의 스킬 디렉터리에 복사하세요. `SKILL.md`와 상대 경로의 참고 문서·스크립트를 읽고 실행할 수 있는 환경이 필요합니다.
+### 1. Codex에 설치 요청하기
 
-Codex의 기본 개인 스킬 디렉터리를 사용하는 예:
+Codex 채팅에 아래 내용을 그대로 입력하세요. 내장 `skill-installer`가 GitHub의 스킬 폴더를 내려받아 설치합니다.
+
+```text
+$skill-installer
+https://github.com/KeyboardMaestro/presentation-skill/tree/main/skills/web-presentation
+이 스킬을 설치해줘.
+```
+
+설치 후 새 메시지에서 `$web-presentation`을 선택해 사용하세요. 스킬이 표시되지 않으면 Codex를 재시작한 뒤 확인합니다. [공식 설치 안내](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
+
+### 2. ZIP으로 직접 다운로드하기
+
+**[ZIP 다운로드](https://github.com/KeyboardMaestro/presentation-skill/archive/refs/heads/main.zip)** → 압축 해제 → `skills/web-presentation` 폴더 전체를 개인 스킬 디렉터리에 복사하세요.
+
+현재 공식 문서의 개인 스킬 경로는 `~/.agents/skills/`입니다. 폴더 안에 `web-presentation/SKILL.md`와 참고 문서·스크립트·예제가 함께 있어야 합니다. 같은 이름의 스킬이 있다면 기존 내용을 먼저 확인하세요. [공식 경로 안내](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+### 3. Git으로 다운로드하기
+
+macOS/Linux에서 사용하는 예입니다. 복사 전에 같은 이름의 스킬이 없는지 확인하세요.
 
 ```sh
 git clone https://github.com/KeyboardMaestro/presentation-skill.git
 cd presentation-skill
-mkdir -p ~/.codex/skills
-cp -R skills/web-presentation ~/.codex/skills/
+mkdir -p ~/.agents/skills
+cp -R skills/web-presentation ~/.agents/skills/
 ```
 
-같은 이름의 스킬이 있으면 덮어쓰기 전에 기존 내용을 확인하세요. 사용자 지정 스킬 경로를 쓰는 경우 그 경로로 복사합니다. 새 세션에서 다음과 같이 요청할 수 있습니다.
+설치 도구나 기존 환경이 `~/.codex/skills` 등 다른 경로를 사용한다면 해당 환경의 설정을 따르세요. `SKILL.md`와 상대 경로의 참고 문서·스크립트를 읽고 실행할 수 있는 에이전트 환경이 필요합니다.
+
+## 사용법
+
+발표할 프로젝트 폴더를 Codex에서 열고 아래 내용을 입력하세요. 발표 언어, 청중과 시간은 원하는 값으로 바꾸면 됩니다.
 
 ```text
 $web-presentation
@@ -35,6 +57,8 @@ $web-presentation
 청중은 교수님과 학생이고 발표 언어는 한국어야.
 구현된 기능과 실제 검증 결과를 근거로 구성하고 대본도 작성해줘.
 ```
+
+결과물은 브라우저에서 발표하는 웹 슬라이드와 수정 가능한 소스, 콘텐츠 계획, 발표 대본입니다. 브라우저의 인쇄 기능에서 PDF로 저장할 수 있습니다.
 
 기존 자료 수정에도 사용할 수 있습니다.
 

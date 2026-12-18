@@ -12,16 +12,40 @@ The output is HTML/CSS/JavaScript, not editable PPTX. No particular model, paid 
 
 ## Install
 
-Clone this repository and copy `skills/web-presentation` to your agent's skill directory. The agent must be able to read `SKILL.md`, follow relative references, and run local scripts. For Codex's default personal skill location:
+### Ask Codex to install it
+
+Paste this into a Codex chat. The built-in skill installer downloads the skill directory from GitHub:
+
+```text
+$skill-installer
+https://github.com/KeyboardMaestro/presentation-skill/tree/main/skills/web-presentation
+Install this skill.
+```
+
+Use `$web-presentation` in your next message after installation. If it does not appear, restart Codex. [Official installation guide](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)
+
+### Download a ZIP
+
+**[Download ZIP](https://github.com/KeyboardMaestro/presentation-skill/archive/refs/heads/main.zip)**, extract it, and copy the entire `skills/web-presentation` directory into your personal skill directory.
+
+The current documented user location is `~/.agents/skills/`. Keep `web-presentation/SKILL.md`, references, scripts, and assets together. Check for an existing skill before copying. [Official skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+### Clone with Git
+
+Example for macOS/Linux; check that a skill of the same name does not already exist:
 
 ```sh
 git clone https://github.com/KeyboardMaestro/presentation-skill.git
 cd presentation-skill
-mkdir -p ~/.codex/skills
-cp -R skills/web-presentation ~/.codex/skills/
+mkdir -p ~/.agents/skills
+cp -R skills/web-presentation ~/.agents/skills/
 ```
 
-Check for an existing skill before copying. Use your configured skill directory if different, then start a new session and ask:
+If your installer or existing environment uses another location, such as `~/.codex/skills`, follow that environment's configuration. The agent must be able to read `SKILL.md`, follow relative references, and run local scripts.
+
+## Use
+
+Open the project you want to present in Codex, then ask:
 
 ```text
 $web-presentation
@@ -29,6 +53,8 @@ Analyze this project and build a three-minute capstone web presentation.
 The audience is faculty and students. Include a speaker script and use
 implemented features and recorded results as evidence.
 ```
+
+The deliverables are browser slides, editable source files, a content plan, and a speaker script. Use the browser's print dialog to save a PDF.
 
 ## Run the starter without AI
 
