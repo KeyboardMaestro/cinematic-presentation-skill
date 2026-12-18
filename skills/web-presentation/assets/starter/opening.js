@@ -6,7 +6,7 @@ function createOpening(cover, motion) {
   const poster = cover.querySelector('[data-cover-poster]');
   const film = cover.querySelector('[data-cover-video]');
   const toggle = cover.querySelector('#cover-toggle');
-  if (!dialog || !reel || !heading || !poster || !toggle || cover.hasAttribute('data-static')) {
+  if (!dialog || !reel || !heading || cover.hasAttribute('data-static')) {
     return { update() {} };
   }
   const connection = navigator.connection;
@@ -19,6 +19,7 @@ function createOpening(cover, motion) {
   let failed = false;
 
   function sync() {
+    if (!poster || !toggle) return;
     const current = ++revision;
     const enabled = active && (!dialog.open || revealing) && !document.hidden && !motion.matches &&
       !connection?.saveData && !poster.hidden && !failed;
@@ -129,7 +130,7 @@ function createOpening(cover, motion) {
       finish();
     }
   });
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     paused = !paused;
     sync();
   });
@@ -138,8 +139,8 @@ function createOpening(cover, motion) {
     poster.hidden = true;
     sync();
   }
-  poster.addEventListener('error', hideMissingPoster);
-  if (poster.complete && !poster.naturalWidth) hideMissingPoster();
+  poster?.addEventListener('error', hideMissingPoster);
+  if (poster?.complete && !poster.naturalWidth) hideMissingPoster();
   connection?.addEventListener('change', sync);
   return {
     update(visible, initial = false) {

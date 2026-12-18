@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn a local topic illustration into the starter's poster and optional cover film."""
+"""Prepare a local video, photo or illustration for a deck's offline cover."""
 import argparse
 import os
 from pathlib import Path
@@ -10,6 +10,7 @@ import tempfile
 
 START = "<!-- cover-media:start -->"
 END = "<!-- cover-media:end -->"
+VIDEO = {".mp4", ".mov", ".webm", ".m4v"}
 
 
 def encoder():
@@ -36,14 +37,21 @@ def render(source, work, binary):
         source = png
     poster, film = work / "cover.jpg", work / "cover.mp4"
     base = [binary, "-hide_banner", "-loglevel", "error", "-nostdin",
-            "-protocol_whitelist", "file,pipe", "-i", str(source)]
+            "-protocol_whitelist", "file,pipe", "-i", str(source.resolve()),
+            "-map", "0:v:0", "-map_metadata", "-1", "-map_chapters", "-1"]
     fit = "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1"
     subprocess.run(base + ["-vf", fit, "-frames:v", "1", "-q:v", "2", str(poster)], check=True)
     # Sample above output resolution to avoid visible rounding jumps in a very slow move.
     camera = ("scale=3840:2160,format=yuv444p,"
               "zoompan=z='1+0.032*(1-cos(2*PI*on/240))':"
               "x='(iw-iw/zoom)*0.72':y='(ih-ih/zoom)*0.5':d=240:s=1280x720:fps=30")
-    subprocess.run(base + ["-vf", fit + "," + camera, "-frames:v", "240", "-an",
+    filters = fit + "," + camera
+    if source.suffix.lower() in VIDEO:
+        # Loop short clips and preserve real movement. Drop audio, chapters and GPS metadata.
+        pos = base.index("-i")
+        base[pos:pos] = ["-stream_loop", "-1"]
+        filters = "fps=30," + fit + ",scale=1280:720"
+    subprocess.run(base + ["-vf", filters, "-frames:v", "240", "-an",
                             "-c:v", "libx264", "-crf", "19", "-preset", "fast",
                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(film)], check=True)
     return poster, film
@@ -53,14 +61,18 @@ def build(deck, source, *, poster_only=False):
     index = deck / "index.html"
     html = index.read_text(encoding="utf-8")
     if html.count(START) != 1 or html.count(END) != 1 or html.index(START) > html.index(END):
-        raise ValueError("Expected a single cover-media block in the v1.1 starter.")
+        raise ValueError("Expected a single cover-media block in the starter.")
     suffix = source.suffix.lower()
-    if suffix not in {".png", ".jpg", ".jpeg", ".webp", ".svg"} or not source.is_file():
-        raise ValueError("Supply a local PNG, JPEG, WebP or standalone SVG.")
+    if suffix not in VIDEO | {".png", ".jpg", ".jpeg", ".webp", ".svg"} or not source.is_file():
+        raise ValueError("Supply a local photo, standalone SVG or MP4/MOV/WebM/M4V video.")
     media = deck / "media"
     if index.is_symlink() or media.is_symlink():
         raise ValueError("Use a local deck with a regular index.html and media directory.")
     binary = None if poster_only else encoder()
+    if suffix in VIDEO and not binary:
+        raise ValueError("Video input requires FFmpeg. Use a still for --poster-only.")
+    if media.resolve() == source.resolve().parent and source.stem.lower() == "cover":
+        raise ValueError("Keep source media outside the generated media/cover.* paths.")
     with tempfile.TemporaryDirectory(dir=deck) as folder:
         work = Path(folder)
         if binary:
@@ -92,10 +104,10 @@ def build(deck, source, *, poster_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("deck", type=Path, help="Directory created by scaffold.py")
-    parser.add_argument("image", type=Path, help="Local generated or supplied cover art")
+    parser.add_argument("media", type=Path, help="Local topic footage, generated image or photo")
     parser.add_argument("--poster-only", action="store_true", help="Use browser motion without FFmpeg")
     args = parser.parse_args()
     try:
-        build(args.deck, args.image, poster_only=args.poster_only)
+        build(args.deck, args.media, poster_only=args.poster_only)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Cover build failed: {error}\n")

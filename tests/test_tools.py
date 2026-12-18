@@ -40,7 +40,8 @@ class ToolTests(unittest.TestCase):
             shutil.copytree(SKILL / "assets" / "starter", deck)
             index = deck / "index.html"
             film = deck / "media" / "cover.mp4"
-            source = deck / "media" / "cover.jpg"
+            source = deck / "original.jpg"
+            shutil.copyfile(deck / "media" / "cover.jpg", source)
             original = (index.read_bytes(), film.read_bytes(), source.read_bytes())
             with patch.object(cover, "encoder", return_value="ffmpeg"), \
                     patch.object(cover, "render", side_effect=ValueError("failed")):

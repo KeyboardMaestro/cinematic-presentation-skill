@@ -1,4 +1,4 @@
 interface:
-  display_name: "Web Presentation"
-  short_description: "Build clear, evidence-based browser presentations"
-  default_prompt: "Use $web-presentation to create a three-minute dark-mode web talk from this project with KoreaExplorer motion timing, a topic spinner, custom cover film, evidence and speaker notes."
+  display_name: "Cinematic Presentation Skill"
+  short_description: "Turn a topic, paper, data or website into a web talk"
+  default_prompt: "Use $web-presentation to turn my topic, files or URL into a complete dark-mode talk with sources, speaker notes and a photorealistic topic film."

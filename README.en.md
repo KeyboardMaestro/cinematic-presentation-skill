@@ -1,8 +1,14 @@
-# Presentation Skill v1.1.1
+# cinematic-presentation-skill · v1.2.0
 
 [한국어](README.md)
 
-**Turn project code and evidence into a browser presentation you can deliver.**
+**Start with a topic, research files, a paper or a URL.** Codex or Claude Code reads the material, prepares slides, sources, timing and speaker notes, and chooses a photorealistic cover scene.
+
+```text
+$web-presentation Why are city nights warmer?
+```
+
+Use `/web-presentation` in Claude Code. The skill invocation remains unchanged.
 
 This skill for Codex and Claude Code grew out of the **Kravel** graduation presentation for K-Explorer (KoreaExplorer).
 
@@ -18,7 +24,7 @@ The skill builds HTML/CSS/JavaScript slides, speaker notes and a timing plan. Th
 
 ![Starter presentation](docs/preview.png)
 
-[Watch the opening and slide motion · 22 s MP4](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.1/motion-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
+[Watch the opening and slide motion · 22 s MP4](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.2.0/motion-preview.mp4) · [Image generation prompt](docs/cover-prompt.md)
 
 New decks start in **dark mode**. Use the bottom toolbar to switch to light mode. Print uses a light background.
 
@@ -26,7 +32,7 @@ The [KoreaExplorer presentation](https://korea-explorer.vercel.app/presentation/
 
 ## Install
 
-**[Download the skill only · v1.1.1 ZIP](https://github.com/KeyboardMaestro/presentation-skill/releases/download/v1.1.1/web-presentation-v1.1.1.zip)** and extract it. Copy the resulting `web-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
+**[Download the skill only · v1.2.0 ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/releases/download/v1.2.0/web-presentation-v1.2.0.zip)** and extract it. Copy the resulting `web-presentation` folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The options below use the installer or the full repository.
 
 ### Ask Codex to install it
 
@@ -34,7 +40,7 @@ Paste this into a Codex chat. The built-in skill installer downloads the skill d
 
 ```text
 $skill-installer
-https://github.com/KeyboardMaestro/presentation-skill/tree/main/skills/web-presentation
+https://github.com/KeyboardMaestro/cinematic-presentation-skill/tree/main/skills/web-presentation
 Install this skill.
 ```
 
@@ -42,7 +48,7 @@ Use `$web-presentation` in your next message after installation. If it does not 
 
 ### Install in Claude Code
 
-[Download the repository](https://github.com/KeyboardMaestro/presentation-skill/archive/refs/heads/main.zip), extract it, and run these commands from the extracted directory. Preserve any edits to an older installation before updating.
+[Download the repository](https://github.com/KeyboardMaestro/cinematic-presentation-skill/archive/refs/heads/main.zip), extract it, and run these commands from the extracted directory. Preserve any edits to an older installation before updating.
 
 ```sh
 mkdir -p ~/.claude/skills
@@ -53,7 +59,7 @@ Open the project and invoke `/web-presentation`. For a project-only installation
 
 ### Download a ZIP for Codex
 
-**[Download ZIP](https://github.com/KeyboardMaestro/presentation-skill/archive/refs/heads/main.zip)**, extract it, and copy the entire `skills/web-presentation` directory into your personal skill directory.
+**[Download ZIP](https://github.com/KeyboardMaestro/cinematic-presentation-skill/archive/refs/heads/main.zip)**, extract it, and copy the entire `skills/web-presentation` directory into your personal skill directory.
 
 The current documented user location is `~/.agents/skills/`. Keep `web-presentation/SKILL.md`, references, scripts, and assets together. Check for an existing skill before copying. [Official skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
@@ -62,8 +68,8 @@ The current documented user location is `~/.agents/skills/`. Keep `web-presentat
 Example for macOS/Linux; check that a skill of the same name does not already exist:
 
 ```sh
-git clone https://github.com/KeyboardMaestro/presentation-skill.git
-cd presentation-skill
+git clone https://github.com/KeyboardMaestro/cinematic-presentation-skill.git
+cd cinematic-presentation-skill
 mkdir -p ~/.agents/skills
 cp -R skills/web-presentation ~/.agents/skills/
 ```
@@ -72,70 +78,56 @@ If your installer or existing environment uses another location, such as `~/.cod
 
 ## Use
 
-Open the project and share **the topic, audience, time limit, takeaway and supporting files**. Plain text or Markdown works. You can also attach a brief, interview notes, measurements or screenshots. Say which claim each file supports and what was never measured.
+Choose one example and send it in chat. Attach files to the same message or use actual paths in your workspace. The agent prepares the internal plan for you.
 
-### Copyable brief
+| Input | Example |
+| --- | --- |
+| Topic | `$web-presentation Why are city nights warmer?` |
+| Paper | `/web-presentation Make a talk from the attached PDF.` |
+| DOI | `$web-presentation https://doi.org/10.1038/nature14539` |
+| Research | `$web-presentation data/survey.csv data/interviews.md` |
+| Website | `/web-presentation https://korea-explorer.vercel.app/presentation/` |
+| Code | `$web-presentation Explain this repository and its tests.` |
 
-Use `$web-presentation` in Codex or `/web-presentation` in Claude Code. Fill the brackets and omit unknown fields.
+### Optional combined brief
 
-```text
-$web-presentation
-Topic — [name and the problem in one sentence]
-Audience and goal — [who is listening and what they should understand or decide]
-Format — [duration, Q&A included or separate, language, aspect ratio]
-Takeaway — [one sentence]
-Evidence — [path or attachment, supported claim and limits]
-Include or exclude — [implemented features, plans, private details]
-Opening — [3–6 short keywords in order] → [short title] → [one-line tagline]
-Cover — [scene, focal subject, palette, reference art or motion preference]
-Deliverables — [output folder, HTML deck, script, time plan]
-```
-
-### Worked example
-
-Replace the fictional paths with files from your own project.
-
-```text
-/web-presentation
-Introduce a library seat finder to faculty and students in three minutes.
-Use English and 16:9 slides. Q&A is separate.
-Explain how the map updates when a seat becomes available.
-Check src/seats/ for the update logic and use docs/demo.png for the real UI.
-The tests use fixtures. Do not claim a reduction in search time.
-Cycle through Campus, Library, Empty seat, Live map. End on “Where can I sit?”
-Illustrate a sunlit empty chair on the right of a reading room at dusk.
-Use navy and warm amber, leaving space for the title on the left.
-Save slides, evidence notes, a time plan and a script in presentation/.
-```
-
-### Short prompt
-
-When project documentation already covers the details, start with a short request.
+Keep only relevant lines and replace example paths with your own.
 
 ```text
 $web-presentation
-Analyze this project and build a three-minute capstone web presentation.
-The audience is faculty and students. Include a speaker script and use
-implemented features and recorded results as evidence.
+Topic — How can students find an empty library seat?
+Materials — attached paper, data/observations.csv, notes.md
+Website — [official source URL]
+Preferences — English, undergraduates, 5 minutes excluding Q&A
+Emphasis — Separate observations from interviews. Explain the paper's limits.
+Exclude — Participant names and IDs
+Cover — An empty chair in a college reading room at dusk
 ```
 
-The deliverables are browser slides, editable source files, a content plan, and a speaker script. Use the browser's print dialog to save a PDF.
+Defaults are a general audience, the request language, three minutes excluding Q&A, 16:9 and dark mode. Specify English for a file or link with no language context, which otherwise defaults to Korean. The agent infers the story, title, opening words and scene.
+
+For a topic, the agent consults primary sources when browsing is available. For papers, it extracts methods, results and limitations with page or table references. For datasets it checks units, denominators, missing values and calculations. For websites it reads the page and records the URL and section. Inaccessible essential sources may require a file or excerpt. Unverified numbers stay out of the talk. Private data stays out of searches and media prompts.
+
+Open `index.html` to present. See `CONTENT.md` for slide sources and timing and `SCRIPT.md` for the script. To edit a deck, specify the file and requested change.
 
 ## Make a cover film
 
-At authoring time the agent generates a topic image with an available built-in image tool. Without one, a host such as Claude Code can [draw a custom SVG](https://support.claude.com/en/articles/9002504-can-claude-produce-images). Supply your own image path if preferred. Playback uses local files.
+The agent chooses a concrete photorealistic scene automatically. A talk on urban heat might show the last daylight falling across asphalt and tree shade. The subject sits on the right with room for live titles on the left.
 
-To replace the artwork manually, create `output/my-talk` with the scaffold command below, then run this command from the repository root.
+1. Use a requested clip or photo first. When permitted video generation is available, generate a topic-specific shot.
+2. With an image generator, create a photorealistic still and render a slow camera move as an eight-second silent film. The lecture theatre example uses this approach.
+3. If generation is unavailable, look for an appropriate usable photo. If none is available, report the gap and use a text opening. Generated scenes serve as illustrations and cannot substantiate findings.
+
+To replace media manually, create `output/my-talk` as shown below, then choose one command.
 
 ```sh
-python3 skills/web-presentation/scripts/build_cover.py output/my-talk artwork.png
+python3 skills/web-presentation/scripts/build_cover.py output/my-talk scene.mp4
+python3 skills/web-presentation/scripts/build_cover.py output/my-talk photo.jpg
 ```
 
-- Use a landscape PNG, JPEG, WebP or self-contained SVG. The default layout expects quiet space on the left and a focal subject on the right.
-- FFmpeg with libx264 renders a slow camera move over one still into an eight-second silent MP4 and saves a static poster. The helper updates the cover HTML. Without FFmpeg, the browser animates the poster and no MP4 is produced.
-- To encode MP4, install FFmpeg or run `python3 -m pip install imageio-ffmpeg` in a virtual environment. For SVG encoding also install `resvg-py` or export PNG. Pass `--poster-only` for browser motion with no extra packages.
-- Edit the first slide's `data-topics="Campus|Library|Empty seat|Live map"`. The final phrase comes from its `h1`. Set `data-tagline` to a short line below the title. Empty the attribute to skip the opening.
-- Add `data-static` to the first slide's `<section>` to skip both the spinner and the cover motion.
+MP4, MOV, WebM and M4V inputs require FFmpeg. The helper preserves the motion, repeating or trimming clips to eight seconds. PNG, JPEG, WebP and standalone SVG are also supported. Without FFmpeg, stills use browser motion and no MP4 is created. Install FFmpeg or use `python3 -m pip install imageio-ffmpeg` in a virtual environment. SVG encoding also needs `resvg-py`.
+
+Edit `data-topics="Campus|Library|Empty seat"`, the cover `h1` and `data-tagline`. Empty the topics to skip the opening, or add `data-static` to disable all cover motion.
 
 ## Run the starter without AI
 

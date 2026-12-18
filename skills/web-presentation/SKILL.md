@@ -1,19 +1,17 @@
 ---
 name: web-presentation
-description: Create or refine HTML project presentations with a topic spinner, an illustrated video cover, timed narrative and speaker notes. Use for capstone talks, technical demos and project pitches delivered in a browser. Respect requests for other formats.
+description: Turn a topic, research notes, dataset, paper PDF, DOI, website URL or repository into a complete cinematic HTML presentation with sourced slides, speaker notes, timing and a photorealistic cover film. Use for new talks, capstones, research presentations or refinements to existing web decks.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
-# Web Presentation
+# Cinematic Presentation Skill
 
 Turn a project's actual evidence into a presentation a person can deliver. Use the existing deck when one exists; use the bundled starter for a new standalone HTML deck. No paid model, hosting service, special font, or media provider is required.
 
 ## Establish the brief and evidence
 
-Infer the audience, language, time limit, output format, and visual identity from the request and available files. Ask only for missing information that materially affects the result. If duration is unspecified, use a clearly stated three-minute planning assumption. Slide count follows the argument and time budget.
-
-Accept free text, a structured brief or repository files. Identify the one takeaway, evidence paths, desired opening keywords, visual subject, style and exclusions. Derive missing creative choices from the topic. Never invent missing measurements.
+For every new talk read [intake.md](references/intake.md). A single topic, attachment or link is a complete request. Open and analyze the supplied materials using the host's tools. Infer missing preferences, state defaults in the plan, and proceed through media generation and delivery without waiting for a filled form or approval of an outline. Ask only when no meaningful input is accessible. Never invent measurements.
 
 Inspect the implementation and artifacts before writing technical or performance claims. Source code and recorded measurements outweigh stale README history. Separate implemented behavior, illustrative data, observed results, and future work. Keep source links and methodological limits near the evidence or in linked notes.
 
@@ -29,17 +27,11 @@ Budget speech, media, transitions, and demo delays together, leaving contingency
 
 ## Implement
 
-For a new standalone deck:
-
-```sh
-python3 <skill-directory>/scripts/scaffold.py <new-output-directory>
-```
-
-The command refuses an existing destination. It copies a dependency-free HTML/CSS/JS example; replace its explicitly fictional content with the user's project. Preview with `python3 -m http.server 8000 --directory <output-directory>`. Edit existing decks in place instead of scaffolding over them.
+For a new talk, use the plan and `scripts/build_talk.py` workflow in [intake.md](references/intake.md). Run the builder yourself. Keep the internal plan out of the user's input requirements. For a custom layout use `scripts/scaffold.py` and replace every example claim, asset, note and timing. Edit existing decks in place without overwriting unrelated work.
 
 Read [design.md](references/design.md) before composition and [runtime.md](references/runtime.md) before navigation, animation, video, canvas, or embedded demos.
 
-For a new deck or a requested opening redesign, follow [opening.md](references/opening.md). Replace the example topics and artwork. Generate a topic-specific image with the host's image tool or author a local SVG, then run `scripts/build_cover.py` to integrate the poster and film. Include the 9.024-second opening in the first slide's allocation. Respect static/no-media requests. Do not replace an existing opening during unrelated edits.
+For a new deck or a requested opening redesign, follow [opening.md](references/opening.md). Replace the example topics and artwork. Automatically generate a topic-specific photorealistic scene and integrate it via the builder. For existing covers use `scripts/build_cover.py` directly. Report whether the source is real footage, generated video or an animated still. Include the 9.024-second opening in the first slide's allocation. Respect static/no-media requests. Do not replace an existing opening during unrelated edits.
 
 Start new decks in dark mode with a light toggle and light print output. Follow the KoreaExplorer timing in [runtime.md](references/runtime.md#presentation-timing). Keep headings fixed and animate supporting content. Honor explicit theme preferences and preserve existing designs. Choose one expressive device that supports the story, such as a typographic opening or synchronized diagram reveal. Preserve chart scales, geographic projections, source data, and semantic colors.
 
